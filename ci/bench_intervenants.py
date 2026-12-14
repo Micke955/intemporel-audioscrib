@@ -215,14 +215,14 @@ for name, path, truth in cases:
         base = label_words(words, segs)
         _, emb_model = engine.diarization_models(lambda *_: None, None, default)
         v_fix = engine.refine_labels(audio, base, emb_model, phrases_on=False) if len({s for _, s in base}) > 1 else base
-        v_phr = engine.refine_labels(audio, base, emb_model, phrases_on=True) if len({s for _, s in base}) > 1 else base
+        v_tet = engine.refine_labels(audio, base, emb_model, phrases_on=False, tetes=True) if len({s for _, s in base}) > 1 else base
         row = {"cas": name, "mode": mode, "mots": len(base),
                "origine": round(mot_precision(truth, base), 4),
                "recalage": round(mot_precision(truth, v_fix), 4),
-               "phrases": round(mot_precision(truth, v_phr), 4)}
+               "tetes": round(mot_precision(truth, v_tet), 4)}
         mots_res.append(row)
         log(f"MOTS {name:<22} {mode:<7} bien attribués : séparation seule {row['origine'] * 100:5.1f} %  "
-            f"+ recalage {row['recalage'] * 100:5.1f} %  + phrases {row['phrases'] * 100:5.1f} %  ({len(base)} mots)")
-for key in ("origine", "recalage", "phrases"):
+            f"+ recalage {row['recalage'] * 100:5.1f} %  + têtes de phrase {row['tetes'] * 100:5.1f} %  ({len(base)} mots)")
+for key in ("origine", "recalage", "tetes"):
     log(f"MOTS moyenne {key:<9} {np.mean([r[key] for r in mots_res]) * 100:5.1f} %")
 (out / "mots.json").write_text(json.dumps(mots_res, ensure_ascii=False, indent=1), encoding="utf-8")

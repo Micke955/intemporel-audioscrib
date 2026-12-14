@@ -86,3 +86,24 @@ def test_annuler_retablir():
     assert h.retablir() == "couper" and len(p.turns) == 3
     h.photo("autre")
     assert h.prochain_retablir is None
+
+
+def test_phrase_en_tete_de_reponse_verifiee_seulement_sur_demande():
+    # « … mon réservoir. | Rien à voir avec aujourd'hui. Quel souvenir gardes-tu ? » :
+    # la voix change sur une fin de phrase, mais la première phrase peut encore être à A
+    w = words("Je remplissais mon réservoir. Rien à voir avec aujourd'hui. Quel souvenir gardes-tu ?")
+    change = 4
+    segs = [SpeakerSegment(0, w[change].start - 0.01, "a"), SpeakerSegment(w[change].start - 0.01, 99, "b")]
+    labelled = label_words(w, segs)
+    assert boundary_hypotheses(labelled) == []
+    hyps = boundary_hypotheses(labelled, tetes=True)
+    assert len(hyps) == 1 and hyps[0]["net"]
+    lo, hi = hyps[0]["debut_b"]
+    assert [x[0].text.strip() for x in labelled[lo:hi]] == ["Rien", "à", "voir", "avec", "aujourd'hui."]
+    assert hyps[0]["fin_a"] is None  # A n'a qu'une phrase : jamais déplacée en entier
+
+
+def test_reponse_d_une_seule_phrase_jamais_deplacee():
+    w = words("Tu viens ? Oui je viens.")
+    segs = [SpeakerSegment(0, w[2].end + 0.01, "a"), SpeakerSegment(w[2].end + 0.01, 99, "b")]
+    assert boundary_hypotheses(label_words(w, segs), tetes=True) == []

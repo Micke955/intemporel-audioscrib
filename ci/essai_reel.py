@@ -72,6 +72,19 @@ probs = [w.prob for tr in project.turns for w in tr.words]
 for seuil in (0.3, 0.4, 0.5, 0.6):
     log(f"  mots sous {seuil:.1f} : {sum(p < seuil for p in probs)}")
 
+# 1 bis. Même séparation avec la vérification des phrases en tête / fin de réplique
+import os  # noqa: E402
+
+os.environ["VERBATIM_TETES"] = "1"
+os.environ["VERBATIM_TETES_JOURNAL"] = "1"
+p_t = engine.run(engine.Job(audio, engine.Settings(language="fr", num_speakers=0), project=project), progress)
+os.environ["VERBATIM_TETES"] = "0"
+os.environ["VERBATIM_TETES_JOURNAL"] = "0"
+p_t.save(out / "transcription-tetes.scrib")
+resume(p_t, "Avec vérification des phrases en tête de réplique")
+for tr in p_t.turns:
+    log(f"[{format_time(tr.start)}] {p_t.speaker_name(tr.speaker)} : {tr.text[:90]}")
+
 # 2. Avec deux personnes imposées (séparation seulement)
 if len(project.speaker_ids()) != 2:
     job2 = engine.Job(audio, engine.Settings(language="fr", num_speakers=2), project=project)

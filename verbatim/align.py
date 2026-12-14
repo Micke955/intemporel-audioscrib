@@ -103,19 +103,51 @@ def _ends_sentence(labelled, i: int) -> bool:
     return i + 1 < len(labelled) and labelled[i + 1][0].start - w.end >= BOUNDARY_PAUSE
 
 
-def boundary_hypotheses(labelled: list[tuple[Word, str]]) -> list[dict]:
+def boundary_hypotheses(labelled: list[tuple[Word, str]], tetes: bool = False) -> list[dict]:
     """Changements de voix tombés au milieu d'une phrase. La séparation des voix est souvent
     en retard ou en avance d'une seconde : pour chacun, deux hypothèses à vérifier avec les
     empreintes vocales — la fin de la phrase précédente appartient en fait au nouvel
     intervenant (« ... quelques mots ? | Ma famille, elle était » -> « Ma famille, elle était »
-    passe au suivant), ou le début de la réplique suivante appartient encore à l'ancien."""
+    passe au suivant), ou le début de la réplique suivante appartient encore à l'ancien.
+
+    Avec ``tetes``, les changements tombés sur une fin de phrase sont aussi vérifiés : une courte
+    phrase en tête de réplique (« Rien à voir avec aujourd'hui. | Quel souvenir… ? ») ou en fin
+    de réplique peut appartenir à l'autre voix. Ces hypothèses portent ``"net": True`` et
+    demandent une ressemblance plus nette pour être retenues."""
     out = []
     n = len(labelled)
     for c in range(1, n):
         a_spk, b_spk = labelled[c - 1][1], labelled[c][1]
-        if a_spk == b_spk or _ends_sentence(labelled, c - 1):
+        if a_spk == b_spk:
             continue
-        hyp = {"change": c, "avant": a_spk, "apres": b_spk, "fin_a": None, "debut_b": None}
+        net = _ends_sentence(labelled, c - 1)
+        if net and not tetes:
+            continue
+        hyp = {"change": c, "avant": a_spk, "apres": b_spk, "fin_a": None, "debut_b": None, "net": net}
+        if net:
+            # la dernière phrase de A (avant le changement) et la première de B
+            k = c - 2
+            while k >= 0 and c - 1 - k <= BOUNDARY_WORDS and labelled[c - 1][0].end - labelled[k][0].end <= BOUNDARY_SECONDS:
+                if labelled[k][1] != a_spk:
+                    break
+                if _ends_sentence(labelled, k):
+                    hyp["fin_a"] = (k + 1, c)
+                    break
+                k -= 1
+            k = c
+            while k < n and k - c < BOUNDARY_WORDS and labelled[k][0].end - labelled[c][0].start <= BOUNDARY_SECONDS:
+                if labelled[k][1] != b_spk:
+                    break
+                if _ends_sentence(labelled, k):
+                    if k + 1 < n and labelled[k + 1][1] == b_spk:  # il reste une suite à B
+                        hyp["debut_b"] = (c, k + 1)
+                    break
+                k += 1
+            if hyp["fin_a"] and hyp["fin_a"][0] - 1 >= 0 and labelled[hyp["fin_a"][0] - 1][1] != a_spk:
+                hyp["fin_a"] = None  # A réduit à cette seule phrase : c'est une réplique entière
+            if hyp["fin_a"] or hyp["debut_b"]:
+                out.append(hyp)
+            continue
         # fin de phrase précédente (dans la réplique de A) -> la queue [k+1, c) irait à B
         k = c - 2
         while k >= 0 and c - 1 - k <= BOUNDARY_WORDS and labelled[c - 1][0].end - labelled[k][0].end <= BOUNDARY_SECONDS:

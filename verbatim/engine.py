@@ -558,7 +558,7 @@ def make_embedder(audio, embedding_model: Path):
     return embed
 
 
-def refine_labels(audio, labelled, embedding_model: Path, phrases_on: bool | None = None):
+def refine_labels(audio, labelled, embedding_model: Path, phrases_on: bool | None = None, tetes: bool | None = None):
     """Phrases entières attribuées à la voix la plus ressemblante, puis changements de voix
     restés au milieu d'une phrase recalés sur la ponctuation."""
     from .phrases import reattribuer
@@ -572,16 +572,25 @@ def refine_labels(audio, labelled, embedding_model: Path, phrases_on: bool | Non
         labelled, n = reattribuer(labelled, embed)
         if n:
             log(f"Phrases réattribuées d'après l'empreinte vocale : {n}")
-    return fix_boundaries(audio, labelled, embedding_model, embed=embed)
+    return fix_boundaries(audio, labelled, embedding_model, embed=embed, tetes=tetes)
 
 
-def fix_boundaries(audio, labelled, embedding_model: Path, margin: float = 0.04, embed=None):
+TETES_MARGE = 0.10  # écart d'empreinte exigé pour déplacer une phrase entière d'une voix à l'autre
+
+
+def tetes_actives(valeur: bool | None = None) -> bool:
+    if valeur is not None:
+        return valeur
+    return os.environ.get("VERBATIM_TETES", "0") == "1"
+
+
+def fix_boundaries(audio, labelled, embedding_model: Path, margin: float = 0.04, embed=None, tetes: bool | None = None):
     """Vérifie, à chaque changement de voix tombé au milieu d'une phrase, à qui appartiennent
     les mots en litige, en comparant leur empreinte vocale à celle de chaque intervenant."""
     import numpy as np
     import sherpa_onnx
 
-    hyps = boundary_hypotheses(labelled)
+    hyps = boundary_hypotheses(labelled, tetes=tetes_actives(tetes))
     if not hyps:
         return labelled
     if embed is None:
@@ -624,6 +633,12 @@ def fix_boundaries(audio, labelled, embedding_model: Path, margin: float = 0.04,
                 continue
             other = A if target == B else B
             gain = float(v @ centroids[target] - v @ centroids[other])
+            if h.get("net"):
+                if os.environ.get("VERBATIM_TETES_JOURNAL") == "1":
+                    log(f"Phrase {key} {_clock(result[lo][0].start)} ({result[hi - 1][0].end - result[lo][0].start:.1f} s) "
+                        f"« {''.join(w.text for w, _ in result[lo:hi]).strip()[:60]} » : écart {gain:+.3f}")
+                if gain <= TETES_MARGE:
+                    continue
             if gain > margin and (best is None or gain > best[0]):
                 best = (gain, lo, hi, target)
         if best:

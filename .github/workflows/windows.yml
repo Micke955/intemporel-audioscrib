@@ -2,7 +2,7 @@ name: Windows — tests et installateur
 
 on:
   push:
-    branches: [main]
+    branches: [main, mesure-tetes]
   workflow_dispatch:
 
 permissions:
