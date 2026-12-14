@@ -1,0 +1,67 @@
+name: Essai sur un vrai enregistrement (chiffré)
+
+on:
+  push:
+    branches: [essai-reel]
+
+permissions:
+  contents: write
+
+env:
+  VERBATIM_DATA: ${{ github.workspace }}\.donnees
+  PYTHONUTF8: "1"
+
+jobs:
+  essai:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Modèles déjà téléchargés (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: .donnees
+          key: modeles-v3
+
+      - name: Installation des dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Déchiffrement de l'enregistrement
+        shell: bash
+        env:
+          CLE: ${{ secrets.ESSAI_CLE }}
+        run: |
+          test -n "$CLE" || { echo "Secret ESSAI_CLE absent"; exit 1; }
+          mkdir -p essai-prive
+          printf '%s' "$CLE" > essai-prive/cle.txt
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ci/essai/audio.enc -out essai-prive/audio.mp3 -pass file:essai-prive/cle.txt
+
+      - name: Essai complet
+        timeout-minutes: 90
+        run: python ci/essai_reel.py essai-prive/audio.mp3 essai-prive/sortie > essai-prive/sortie-console.txt 2>&1
+
+      - name: Résultats chiffrés (branche essai-reel-resultats)
+        if: always()
+        shell: bash
+        run: |
+          cp essai-prive/sortie-console.txt essai-prive/sortie/ 2>/dev/null || true
+          tar -czf essai-prive/resultats.tgz -C essai-prive sortie
+          mkdir -p resultats-chiffres
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in essai-prive/resultats.tgz -out resultats-chiffres/resultats.enc -pass file:essai-prive/cle.txt
+          echo "commit ${{ github.sha }} — $(date -Iseconds)" > resultats-chiffres/INFO.txt
+          rm -rf essai-prive
+          git config user.name "verbatim-ci"
+          git config user.email "ci@verbatim.local"
+          git checkout --orphan essai-reel-resultats
+          git rm -rf --cached . > /dev/null
+          git add -f resultats-chiffres
+          git commit -m "Résultats chiffrés de l'essai réel" > /dev/null
+          git push -f origin essai-reel-resultats

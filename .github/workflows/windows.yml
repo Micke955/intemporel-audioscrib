@@ -1,0 +1,330 @@
+name: Windows — tests et installateur
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Un nouvel envoi annule l'essai en cours : la version publiée est toujours la plus récente.
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERBATIM_DATA: ${{ github.workspace }}\.donnees
+  PYTHONUTF8: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Modèles déjà téléchargés (cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: .donnees
+          key: modeles-v3
+
+      - name: Vraies réunions pour les essais d'intervenants (AMI, cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: ami
+          key: ami-v3
+
+      - name: Vrais bruits enregistrés pour les essais (ESC-50, cache)
+        uses: actions/cache/restore@v4
+        with:
+          path: esc50
+          key: esc50-v1
+
+      - name: Installation des dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest pyinstaller
+
+      - name: Polices de l'interface (Space Grotesk, JetBrains Mono — licence OFL)
+        shell: pwsh
+        run: |
+          $base = "https://raw.githubusercontent.com/google/fonts/main/ofl"
+          $dest = "verbatim/resources/fonts"
+          foreach ($f in @(@("spacegrotesk", "SpaceGrotesk[wght].ttf", "SpaceGrotesk.ttf"), @("jetbrainsmono", "JetBrainsMono[wght].ttf", "JetBrainsMono.ttf"))) {
+            try { Invoke-WebRequest -Uri "$base/$($f[0])/$([uri]::EscapeDataString($f[1]))" -OutFile "$dest/$($f[2])" -TimeoutSec 60 }
+            catch { Write-Host "Police $($f[2]) indisponible : $_" }
+          }
+          try { Invoke-WebRequest -Uri "$base/spacegrotesk/OFL.txt" -OutFile "$dest/LICENCE-SpaceGrotesk.txt" } catch {}
+          try { Invoke-WebRequest -Uri "$base/jetbrainsmono/OFL.txt" -OutFile "$dest/LICENCE-JetBrainsMono.txt" } catch {}
+          Get-ChildItem $dest
+
+      - name: Tests de la logique
+        run: python -m pytest -q tests
+
+      - name: Modules d'IA — téléchargement et contrôle d'intégrité (SHA-256)
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          python -m verbatim modules --installer tout *> ci/modules.log
+          $code = $LASTEXITCODE
+          Get-Content ci/modules.log | Select-String -NotMatch "Mo, encore|Mo$"
+          New-Item -ItemType Directory -Force ci/out | Out-Null
+          Move-Item ci/modules.log ci/out/modules.log -Force
+          if ($code) { exit $code }
+
+      - name: Fabrication d'un entretien de test (synthèse vocale Windows)
+        shell: pwsh
+        run: |
+          ./ci/make_dialogue.ps1 -OutDir ci\out
+          python ci/concat.py ci/out
+
+      - name: Transcription — qualité rapide, intervenants automatiques
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          python -m verbatim transcribe ci/out/dialogue.wav --language en --quality rapide --out ci/out/auto.scrib *> ci/out/transcription-auto.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/transcription-auto.log
+          if ($code) { exit $code }
+          python ci/check_transcript.py ci/out/auto.scrib ci/out/verite.json 0.85 *> ci/out/verif-auto.txt
+          $code = $LASTEXITCODE
+          Get-Content ci/out/verif-auto.txt
+          if ($code) { exit $code }
+
+      - name: Transcription — qualité précise (modèle par défaut), 2 intervenants imposés
+        if: always()
+        timeout-minutes: 30
+        shell: pwsh
+        run: |
+          python -m verbatim transcribe ci/out/dialogue.wav --language en --quality precis --speakers 2 --out ci/out/precis.scrib *> ci/out/transcription-precis.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/transcription-precis.log
+          if ($code) { exit $code }
+          python ci/check_transcript.py ci/out/precis.scrib ci/out/verite.json 0.85 *> ci/out/verif-precis.txt
+          $code = $LASTEXITCODE
+          Get-Content ci/out/verif-precis.txt
+          if ($code) { exit $code }
+
+      - name: Refaire la séparation des intervenants (sans retranscrire)
+        if: always()
+        timeout-minutes: 10
+        shell: pwsh
+        run: |
+          python -m verbatim rediarize ci/out/precis.scrib --speakers 0 --out ci/out/resepare.scrib *> ci/out/resepare.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/resepare.log | Select-String -NotMatch "…$"
+          if ($code) { exit $code }
+          python ci/check_transcript.py ci/out/resepare.scrib ci/out/verite.json 0.85 *> ci/out/verif-resepare.txt
+          $code = $LASTEXITCODE
+          Get-Content ci/out/verif-resepare.txt
+          if ($code) { exit $code }
+
+      - name: Banc d'essai du nettoyage audio (bruits réels, mesures objectives)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 60
+        shell: pwsh
+        run: |
+          if (-not (Test-Path esc50/ESC-50-master/meta/esc50.csv)) {
+            Invoke-WebRequest -Uri https://github.com/karolpiczak/ESC-50/archive/refs/heads/master.zip -OutFile esc50.zip
+            Expand-Archive esc50.zip -DestinationPath esc50 -Force
+            Remove-Item esc50.zip
+          }
+          pip install matplotlib
+          python ci/bench_nettoyage.py ci/out esc50 ci/out/nettoyage *> ci/out/bench-nettoyage.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/bench-nettoyage.log | Select-String -NotMatch "…"
+          if ($code) { exit $code }
+
+      - name: Banc d'essai de la séparation des intervenants (1, 2, 3 voix, voix proches, chevauchements, réunions réelles)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 65
+        shell: pwsh
+        run: |
+          ./ci/make_voices.ps1 -OutDir ci\out\voix
+          New-Item -ItemType Directory -Force ami | Out-Null
+          foreach ($m in @("ES2004a", "IS1009a")) {
+            if (-not (Test-Path "ami/$m.rttm")) {
+              foreach ($b in @("main", "master")) {
+                try { Invoke-WebRequest -Uri "https://raw.githubusercontent.com/pyannote/AMI-diarization-setup/$b/only_words/rttms/test/$m.rttm" -OutFile "ami/$m.rttm"; break }
+                catch { Write-Host "RTTM $m ($b) : $($_.Exception.Message)" }
+              }
+            }
+            if (-not (Test-Path "ami/$m.Mix-Headset.wav")) {
+              foreach ($u in @("https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/$m/audio/$m.Mix-Headset.wav")) {
+                try { Invoke-WebRequest -Uri $u -OutFile "ami/$m.Mix-Headset.wav" -TimeoutSec 180; break }
+                catch { Write-Host "Audio AMI $m : $($_.Exception.Message)"; Remove-Item "ami/$m.Mix-Headset.wav" -ErrorAction SilentlyContinue }
+              }
+            }
+          }
+          if (-not (Get-ChildItem ami/*.Mix-Headset.wav -ErrorAction SilentlyContinue)) {
+            Remove-Item ami/* -ErrorAction SilentlyContinue
+            pip install pyarrow
+            python ci/ami_hf.py ami
+          }
+          python ci/bench_intervenants.py ci/out/voix ami ci/out/intervenants wespeaker-resnet34 *> ci/out/bench-intervenants.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/bench-intervenants.log
+          if ($code) { exit $code }
+
+      - name: Hors connexion (modèles installés) — nettoyage et transcription
+        if: always()
+        timeout-minutes: 15
+        shell: pwsh
+        run: |
+          $env:HTTPS_PROXY = "http://127.0.0.1:9"
+          $env:HTTP_PROXY = "http://127.0.0.1:9"
+          $env:HF_HUB_OFFLINE = "1"
+          python -m verbatim nettoyer ci/out/nettoyage/scene-mixte.wav --mode auto --out ci/out/hors-ligne-nettoye.wav *> ci/out/hors-ligne.log
+          $c1 = $LASTEXITCODE
+          python -m verbatim transcribe ci/out/nettoyage/scene-mixte.wav --language en --quality rapide --speakers 2 --out ci/out/hors-ligne.scrib *>> ci/out/hors-ligne.log
+          $c2 = $LASTEXITCODE
+          Get-Content ci/out/hors-ligne.log | Select-String -NotMatch "…"
+          if ($c1 -or $c2) { throw "Échec hors connexion (nettoyage $c1, transcription $c2)" }
+
+      - name: Essai de l'interface (captures d'écran)
+        if: always()
+        timeout-minutes: 10
+        shell: pwsh
+        run: |
+          $env:VERBATIM_UI_TRANSCRIBE = "1"
+          python -m verbatim ui-check ci/out/auto.scrib ci/out/ui *> ci/out/ui-check.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/ui-check.log
+          if ($code) { exit $code }
+
+      - name: Construction du logiciel (PyInstaller)
+        if: always()
+        run: >
+          pyinstaller --noconfirm --clean --console --hide-console hide-early --name IntemporelAudioScrib
+          --icon packaging/verbatim.ico
+          --add-data "verbatim/resources;verbatim/resources"
+          --collect-all faster_whisper --collect-all ctranslate2 --collect-all sherpa_onnx
+          --collect-binaries onnxruntime --collect-data onnxruntime
+          --paths . --collect-submodules verbatim --collect-data spellchecker
+          --hidden-import PySide6.QtMultimedia --hidden-import PySide6.QtSvg
+          --exclude-module tkinter --exclude-module pytest
+          packaging/launcher.py
+
+      - name: Essai du logiciel construit
+        if: always()
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          & dist\IntemporelAudioScrib\IntemporelAudioScrib.exe --version
+          if ($LASTEXITCODE) { throw "Le logiciel construit ne démarre pas" }
+          & dist\IntemporelAudioScrib\IntemporelAudioScrib.exe transcribe ci/out/dialogue.wav --language en --quality rapide --out ci/out/exe.scrib *> ci/out/exe-transcription.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/exe-transcription.log
+          if ($code -or -not (Test-Path ci/out/exe.scrib)) { throw "La transcription avec le logiciel construit a échoué ($code)" }
+          # Premier lancement sur un PC neuf : le logiciel construit télécharge lui-même ses modèles.
+          $env:VERBATIM_DATA = "$env:RUNNER_TEMP\pc-neuf"
+          & dist\IntemporelAudioScrib\IntemporelAudioScrib.exe transcribe ci/out/dialogue.wav --language en --quality rapide --out ci/out/exe-neuf.scrib *> ci/out/exe-premier-lancement.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/exe-premier-lancement.log | Select-String -NotMatch "S.paration des intervenants…$"
+          Copy-Item "$env:VERBATIM_DATA\IntemporelAudioScrib\journal.txt" ci/out/journal-pc-neuf.txt -ErrorAction SilentlyContinue
+          if ($code -or -not (Test-Path ci/out/exe-neuf.scrib)) { throw "Premier lancement : téléchargement des modèles ou transcription en échec ($code)" }
+          $env:VERBATIM_DATA = "${{ github.workspace }}\.donnees"
+          & dist\IntemporelAudioScrib\IntemporelAudioScrib.exe ui-check ci/out/exe.scrib ci/out/ui-exe *> ci/out/exe-ui-check.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/exe-ui-check.log
+          if ($code) { throw "L'essai de l'interface du logiciel construit a échoué" }
+          # Nettoyage avec le logiciel construit (DeepFilterNet3, DPDFNet, CED, Silero empaquetés correctement ?)
+          & dist\IntemporelAudioScrib\IntemporelAudioScrib.exe nettoyer ci/out/nettoyage/scene-mixte.wav --mode auto --out ci/out/exe-nettoye.wav *> ci/out/exe-nettoyage.log
+          $code = $LASTEXITCODE
+          Get-Content ci/out/exe-nettoyage.log | Select-String -NotMatch "…"
+          if ($code -or -not (Test-Path ci/out/exe-nettoye.wav)) { throw "Nettoyage avec le logiciel construit en échec ($code)" }
+
+      - name: Installateur (Inno Setup)
+        if: always()
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          $version = python -c "import verbatim; print(verbatim.__version__)"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=$version packaging\installer.iss
+          $setup = Get-ChildItem dist-installer\*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER","/NORESTART" -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\IntemporelAudioScrib\IntemporelAudioScrib.exe"
+          if (-not (Test-Path $exe)) { throw "Installation silencieuse : $exe introuvable" }
+          & $exe --version
+          if ($LASTEXITCODE) { throw "Le logiciel installé ne démarre pas" }
+          Write-Host "Installé : $exe ($((Get-Item $setup).Length / 1MB) Mo pour l'installateur)"
+
+      - name: Installateur à télécharger (artefact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: IntemporelAudioScrib-installation
+          path: dist-installer/*.exe
+          if-no-files-found: ignore
+
+      - name: Version téléchargeable (page Releases)
+        if: success() && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setup = Get-ChildItem dist-installer\*.exe | Select-Object -First 1
+          # Les versions précédentes restent téléchargeables : l'ancienne « dernière version » est
+          # gardée sous son numéro (v0.2.0…) avant d'être remplacée.
+          New-Item -ItemType Directory -Force ancienne | Out-Null
+          gh release download derniere-version -D ancienne -p "*.exe" 2>$null
+          $old = Get-ChildItem ancienne\*.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($old -and $old.Name -match 'Installation-([0-9.]+)\.exe' -and $old.Name -ne $setup.Name) {
+            $v = $Matches[1]
+            gh release view "v$v" 2>$null | Out-Null
+            if ($LASTEXITCODE) { gh release create "v$v" $old.FullName --title "IntemporelAudioScrib $v" --notes "Version $v conservée." }
+          }
+          gh release delete derniere-version --yes --cleanup-tag 2>$null
+          gh release create derniere-version $setup.FullName --title "IntemporelAudioScrib — dernière version" --notes "Installateur Windows généré et testé automatiquement (commit ${{ github.sha }})." --prerelease
+
+      - name: Garder les modèles en cache (même si un essai a échoué)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .donnees
+          key: modeles-v3
+
+      - name: Garder ESC-50 en cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: esc50
+          key: esc50-v1
+
+      - name: Garder AMI en cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ami
+          key: ami-v3
+
+      - name: Résultats des tests (branche resultats-tests)
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force resultats | Out-Null
+          Copy-Item ci\out\*.log, ci\out\*.txt, ci\out\*.json, ci\out\*.scrib, ci\out\dialogue.wav resultats -ErrorAction SilentlyContinue
+          Copy-Item ci\out\ui, ci\out\ui-exe resultats -Recurse -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force resultats\nettoyage | Out-Null
+          Copy-Item ci\out\nettoyage\*.txt, ci\out\nettoyage\*.json, ci\out\nettoyage\*.png resultats\nettoyage -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force resultats\intervenants | Out-Null
+          Copy-Item ci\out\intervenants\*.txt, ci\out\intervenants\*.json resultats\intervenants -ErrorAction SilentlyContinue
+          Copy-Item "${{ github.workspace }}\.donnees\IntemporelAudioScrib\journal.txt" resultats\journal.txt -ErrorAction SilentlyContinue
+          Remove-Item resultats\ui\copie.scrib, resultats\ui-exe\copie.scrib -ErrorAction SilentlyContinue
+          "commit ${{ github.sha }} — $(Get-Date -Format o)" | Out-File resultats\INFO.txt
+          git config user.name "verbatim-ci"
+          git config user.email "ci@verbatim.local"
+          git checkout --orphan resultats-tests
+          git rm -rf --cached . | Out-Null
+          git add -f resultats
+          git commit -m "Résultats des tests pour ${{ github.sha }}" | Out-Null
+          git push -f origin resultats-tests

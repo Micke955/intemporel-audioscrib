@@ -1,0 +1,15 @@
+{
+ "_note": "Entretien fictif lu par deux voix de synthèse Windows (anglais : seules voix présentes sur les machines de test).",
+ "lines": [
+  ["A", "Hello and thank you for taking the time to meet with me today."],
+  ["B", "You are welcome. I am happy to talk about the community garden project."],
+  ["A", "Could you tell me how the project started?"],
+  ["B", "It started three years ago, when a few neighbours wanted to grow vegetables together on an empty lot behind the school."],
+  ["A", "What was the most difficult part at the beginning?"],
+  ["B", "Finding water was the hardest part. We had to convince the city to install a tap, and that took almost a year."],
+  ["A", "And today, how many families take part?"],
+  ["B", "About forty families come every week, and the children from the school help us during the spring."],
+  ["A", "That is wonderful. Thank you very much."],
+  ["B", "Thank you, it was a pleasure."]
+ ]
+}
