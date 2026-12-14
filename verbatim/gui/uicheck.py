@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QCoreApplication, QEvent, Qt, QTimer
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QPushButton
 
 from .. import engine
 from ..exporters import EXPORTERS
@@ -90,6 +90,27 @@ def run_ui_check(project_path: str, outdir: str) -> int:
         shot(window, "03-editeur")
 
         p = window.project
+        # Cacher un intervenant dans l'éditeur, puis le réafficher (rien n'est supprimé)
+        ids = p.speaker_ids()
+        if len(ids) > 1:
+            sid = ids[0]
+            n_turns = len(p.turns)
+            eye = [b for b in window.editor_page.findChildren(QPushButton)
+                   if b.accessibleName() == f"Cacher {p.speaker_name(sid)}"]
+            if eye:
+                eye[0].click()
+            pump(200)
+            cards = window.editor.cards
+            caches = all(c.isHidden() == (c.turn.speaker == sid) for c in cards)
+            shot(window, "03b-intervenant-cache")
+            reveal = [b for b in window.editor_page.findChildren(QPushButton)
+                      if b.accessibleName() == f"Réafficher {p.speaker_name(sid)}"]
+            if reveal:
+                reveal[0].click()
+            pump(200)
+            remis = not window.editor.hidden_speakers and not any(c.isHidden() for c in window.editor.cards)
+            check("cacher puis réafficher un intervenant", bool(eye) and caches and bool(reveal) and remis
+                  and len(p.turns) == n_turns, f"bouton={bool(eye)} caché={caches} réaffiché={remis}")
         if len(p.turns) > 1:
             window.editor.cards[1].time_btn.click()
             pump(1500)

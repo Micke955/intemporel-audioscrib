@@ -419,6 +419,7 @@ class Editor(QScrollArea):
     rename_requested = Signal()
     tags_changed = Signal()
     theme_added = Signal(str)
+    speakers_visibility_changed = Signal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -428,6 +429,7 @@ class Editor(QScrollArea):
         self.follow = True
         self.filter_theme: str | None = None
         self.filter_star = False
+        self.hidden_speakers: set[str] = set()  # intervenants masqués dans l'éditeur (rien n'est supprimé)
         self.themes = lambda: []
         self.show_doubtful = True
         self.spell = None              # vérificateur d'orthographe (None : désactivé)
@@ -449,6 +451,7 @@ class Editor(QScrollArea):
     # ----- construction -----
     def set_project(self, project: Project) -> None:
         self.project = project
+        self.hidden_speakers = set()
         self.history = Historique(project)
         self._typing = (-1, 0.0)
         self.rebuild()
@@ -537,6 +540,7 @@ class Editor(QScrollArea):
     def select(self, index: int, a: int, b: int) -> None:
         if self.filter_theme or self.filter_star:
             self.set_filter(None, False)
+        self.reveal(index)
         card = self.cards[index]
         self.ensureWidgetVisible(card, 0, 140)
         card.text.setFocus()
@@ -640,12 +644,28 @@ class Editor(QScrollArea):
     def apply_filter(self) -> None:
         for card in self.cards:
             t = card.turn
-            visible = (self.filter_theme is None or self.filter_theme in t.tags) and (not self.filter_star or t.star)
+            visible = ((self.filter_theme is None or self.filter_theme in t.tags) and (not self.filter_star or t.star)
+                       and t.speaker not in self.hidden_speakers)
             card.setVisible(visible)
+
+    def set_speaker_hidden(self, sid: str, hidden: bool) -> None:
+        """Masque ou réaffiche les répliques d'un intervenant (affichage seulement)."""
+        if hidden:
+            self.hidden_speakers.add(sid)
+        else:
+            self.hidden_speakers.discard(sid)
+        self.apply_filter()
+        self.speakers_visibility_changed.emit()
+
+    def reveal(self, index: int) -> None:
+        """Réaffiche l'intervenant d'une réplique qu'on veut atteindre (recherche, mot à vérifier…)."""
+        if 0 <= index < len(self.project.turns) and self.project.turns[index].speaker in self.hidden_speakers:
+            self.set_speaker_hidden(self.project.turns[index].speaker, False)
 
     def focus_turn(self, index: int) -> None:
         if 0 <= index < len(self.cards):
             self.set_filter(None, False)
+            self.reveal(index)
             QTimer.singleShot(50, lambda: self._focus(index, 0))
 
     def refresh_speakers(self) -> None:

@@ -9,6 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import QEvent, QSettings, QSize, QThread, QTimer, Qt, Signal
 from PySide6.QtGui import QAction, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
+    QGraphicsOpacityEffect,
     QApplication, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu,
     QMessageBox, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
 )
@@ -191,6 +192,7 @@ class EditorPage(QWidget):
         col.addWidget(self.player)
 
         self.editor.tags_changed.connect(self.refresh_sidebar)
+        self.editor.speakers_visibility_changed.connect(self.refresh_sidebar)
         self.player.follow.toggled.connect(lambda on: setattr(self.editor, "follow", on))
 
     def _rename_session(self):
@@ -254,8 +256,23 @@ class EditorPage(QWidget):
             share = totals.get(sid, 0) / whole
             texts.addWidget(label(f"{counts.get(sid, 0)} répliques · {round(share * 100)} %", "muted"))
             row.addLayout(texts, 1)
+            hidden = sid in self.editor.hidden_speakers
+            eye = QPushButton()
+            eye.setObjectName("tinyAction")
+            eye.setCursor(Qt.PointingHandCursor)
+            eye.setIcon(icon("eye_off" if hidden else "eye", "#8f86b8" if hidden else "#e6e1ff", 18))
+            eye.setToolTip(f"Réafficher les répliques de {name}" if hidden else
+                           f"Cacher les répliques de {name} dans l'éditeur (rien n'est supprimé)")
+            eye.setAccessibleName(f"{'Réafficher' if hidden else 'Cacher'} {name}")
+            eye.clicked.connect(lambda _=False, s=sid, h=hidden: self.editor.set_speaker_hidden(s, not h))
+            row.addWidget(eye)
             v.addLayout(row)
             v.addWidget(ShareBar(share, color))
+            if hidden:
+                v.addWidget(label("Caché dans l'éditeur", "muted"))
+                fx = QGraphicsOpacityEffect(card)
+                fx.setOpacity(0.55)
+                card.setGraphicsEffect(fx)
             self.speakers_col.addWidget(card)
 
         clear(self.themes_col)
