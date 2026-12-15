@@ -50,7 +50,7 @@ jobs:
       - name: Installation des dépendances
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pytest pyinstaller
+          pip install -r requirements.txt pytest pyinstaller uv
 
       - name: Polices de l'interface (Space Grotesk, JetBrains Mono — licence OFL)
         shell: pwsh
@@ -201,12 +201,22 @@ jobs:
           Get-Content ci/out/ui-check.log
           if ($code) { exit $code }
 
+      - name: Programme d'installation uv (pour le moteur de musique facultatif)
+        if: always()
+        shell: pwsh
+        run: |
+          $uv = python -c "import uv; print(uv.find_uv_bin())"
+          & $uv --version
+          "UV_BIN=$uv" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: Construction du logiciel (PyInstaller)
         if: always()
         run: >
           pyinstaller --noconfirm --clean --console --hide-console hide-early --name IntemporelAudioScrib
           --icon packaging/verbatim.ico
           --add-data "verbatim/resources;verbatim/resources"
+          --add-data "verbatim/musique_ia/worker.py;verbatim/musique_ia"
+          --add-binary "${{ env.UV_BIN }};."
           --collect-all faster_whisper --collect-all ctranslate2 --collect-all sherpa_onnx
           --collect-binaries onnxruntime --collect-data onnxruntime
           --paths . --collect-submodules verbatim --collect-data spellchecker

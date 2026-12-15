@@ -516,6 +516,10 @@ class MontageDialog(QDialog):
         self.zoom.setAccessibleName("Zoom de la timeline")
         self.zoom.valueChanged.connect(self._zoom)
         bar.addWidget(self.zoom)
+        ia = button("Créer une musique (IA)…", icon_name="sparkle")
+        ia.setToolTip("Une IA compose une musique de fond sans paroles, sur cet ordinateur (ACE-Step 1.5)")
+        ia.clicked.connect(self.creer_musique)
+        bar.addWidget(ia)
         add = button("Ajouter une musique…", icon_name="plus")
         add.setToolTip("Musique de fond, bruitage… sur une nouvelle piste")
         add.clicked.connect(self.add_piste)
@@ -774,6 +778,15 @@ class MontageDialog(QDialog):
         piste = M.Piste(nom=Path(path).stem[:40] or "Musique")
         self.montage.pistes.append(piste)
         self._add(piste, path)
+
+    def creer_musique(self):
+        from .creation_musique import CreationMusiqueDialog
+
+        dialog = CreationMusiqueDialog(self, 60.0)
+        self._creation = dialog
+        if dialog.exec() == QDialog.Accepted and dialog.ajoutee:
+            self.add_piste(dialog.ajoutee)
+        self._creation = None
 
     def add_clip(self, piste: M.Piste, path: str | None = None):
         path = path or self._choose_file()

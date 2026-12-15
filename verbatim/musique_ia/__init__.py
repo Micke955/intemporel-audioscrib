@@ -19,7 +19,7 @@ from pathlib import Path
 
 ACE_COMMIT = "2e59c9d00d62c86ddb3d3b779203a20663f001f7"
 ACE_URL = f"https://codeload.github.com/ace-step/ACE-Step-1.5/zip/{ACE_COMMIT}"
-TAILLE_ESTIMEE_GO = 10
+TAILLE_ESTIMEE_GO = 13
 LICENCE = "MIT (code et modèle), entraîné sur des musiques libres de droits selon ses auteurs"
 
 STYLES = {
@@ -180,6 +180,7 @@ def installer(progress, cancel=None) -> None:
             log("Musique IA : échec de uv sync :\n" + "\n".join(journal[-60:]))
             raise RuntimeError("L'installation du moteur de musique a échoué (voir le journal de diagnostic).")
         (d / ".env-ok").write_text("ok", encoding="utf-8")
+        shutil.rmtree(d / "cache-uv", ignore_errors=True)   # paquets déjà installés : le cache ne sert plus
     # 3. le modèle (~ 5 Go)
     if not (ckpt_dir() / ".complet").exists():
         fin = _suivre(_popen([python_env(), worker_path(), "telecharger", "--ckpt", ckpt_dir()], ace_dir()),
@@ -187,6 +188,7 @@ def installer(progress, cancel=None) -> None:
         if "erreur" in fin or not (ckpt_dir() / ".complet").exists():
             log("Musique IA : échec du téléchargement du modèle :\n" + "\n".join(journal[-60:]))
             raise RuntimeError(fin.get("erreur") or "Le téléchargement du modèle de musique a échoué.")
+    shutil.rmtree(d / "cache-hf", ignore_errors=True)
     (d / ".complet").write_text(ACE_COMMIT, encoding="utf-8")
     log("Musique IA : moteur ACE-Step 1.5 installé")
 
@@ -199,7 +201,7 @@ def creer(description: str, duree: float, sortie: str | Path, progress=None, can
     if not installe():
         raise RuntimeError("Le moteur de musique n'est pas installé.")
     shutil.copyfile(Path(__file__).with_name("worker.py"), worker_path())  # toujours la version du logiciel
-    sortie = Path(sortie)
+    sortie = Path(sortie).resolve()
     sortie.parent.mkdir(parents=True, exist_ok=True)
     params = {"caption": description, "duree": max(10.0, min(600.0, float(duree))), "graine": int(graine)}
     if bpm:

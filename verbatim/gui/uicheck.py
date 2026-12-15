@@ -164,6 +164,15 @@ def run_ui_check(project_path: str, outdir: str) -> int:
                     break
             check("montage : export MP3", mp3.exists() and mp3.stat().st_size > 10000,
                   f"{mp3.stat().st_size if mp3.exists() else 0} octets")
+            from .creation_musique import CreationMusiqueDialog
+
+            cm = CreationMusiqueDialog(md, 60.0)
+            cm.show()
+            pump(300)
+            shot(cm, "31-creer-musique")
+            check("création de musique : fenêtre (installation proposée)", cm.pages.currentIndex() in (0, 1)
+                  and cm.description().startswith("soft nostalgic"), cm.description()[:40])
+            cm.reject()
             md.accept()
             pump(200)
             p.montage = {}

@@ -39,7 +39,8 @@ for p in MI.dossier().rglob("*"):
         pass
 rapport["taille_go"] = round(taille / 1e9, 2)
 
-essais = [("piano", MI.STYLES["Piano doux et nostalgique"], 20), ("accordeon", MI.STYLES["Accordéon, bal d'autrefois"], 20)]
+essais = [("piano", MI.STYLES["Piano doux et nostalgique"], 30), ("accordeon", MI.STYLES["Accordéon, bal d'autrefois"], 30),
+          ("guitare", MI.STYLES["Guitare acoustique chaleureuse"], 30)]
 rapport["essais"] = []
 if rapport.get("installe"):
     for nom, desc, duree in essais:
