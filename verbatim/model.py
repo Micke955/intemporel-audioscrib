@@ -137,6 +137,7 @@ class Project:
     cleaning: dict = field(default_factory=dict)
     # Passages baissés à la main (toux…) : [[début, fin], …] en secondes
     attenuations: list = field(default_factory=list)
+    montage: dict = field(default_factory=dict)
 
     # ---------- intervenants ----------
     def speaker_ids(self) -> list[str]:
@@ -259,6 +260,7 @@ class Project:
             "turns": [t.to_dict() for t in self.turns],
             **({"cleaning": self.cleaning} if self.cleaning else {}),
             **({"attenuations": self.attenuations} if self.attenuations else {}),
+            **({"montage": self.montage} if self.montage else {}),
         }
 
     @classmethod
@@ -276,6 +278,7 @@ class Project:
             date=str(data.get("date", "")),
             cleaning=dict(data.get("cleaning") or {}),
             attenuations=[[float(a), float(b)] for a, b in data.get("attenuations") or []],
+            montage=dict(data.get("montage") or {}),
         )
 
     def save(self, path: str | os.PathLike) -> None:

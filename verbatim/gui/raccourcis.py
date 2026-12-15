@@ -44,6 +44,7 @@ RACCOURCIS: list[tuple[str, list[tuple[str, str, str, str]]]] = [
     ("Nettoyage audio", [
         ("Ctrl+L", "Nettoyage audio", "bruits de fond, toux, volume…", "nettoyage"),
         ("Ctrl+K", "Atténuer un passage (toux, bruit)", "autour de la position de lecture", "attenuer"),
+        ("Ctrl+M", "Montage audio", "couper ou rendre muet un intervenant, musique de fond", "montage"),
     ]),
     ("Fichiers et navigation", [
         ("Ctrl+N", "Transcrire un enregistrement", "", "nouvelle"),

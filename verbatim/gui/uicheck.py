@@ -111,6 +111,63 @@ def run_ui_check(project_path: str, outdir: str) -> int:
             remis = not window.editor.hidden_speakers and not any(c.isHidden() for c in window.editor.cards)
             check("cacher puis réafficher un intervenant", bool(eye) and caches and bool(reveal) and remis
                   and len(p.turns) == n_turns, f"bouton={bool(eye)} caché={caches} réaffiché={remis}")
+
+        # Montage audio : couper un intervenant, musique de fond en boucle, export WAV et MP3
+        if len(p.speaker_ids()) > 1 and p.audio_path and Path(p.audio_path).exists():
+            import numpy as np
+
+            from .. import montage as M
+            from ..nettoyage.flux import write_wav
+            from .montage import MontageDialog
+
+            tt = np.arange(int(4 * 44100)) / 44100
+            musique = out / "musique-essai.wav"
+            write_wav(musique, (0.3 * np.sin(2 * np.pi * 220 * tt) * np.sin(np.pi * tt / 4)).astype(np.float32), 44100)
+            md = MontageDialog(window, p)
+            md.show()
+            pump(300)
+            sid = p.speaker_ids()[0]
+            md.combos[sid].setCurrentIndex(list(M.ACTIONS).index(M.COUPER))
+            md.add_piste(str(musique))
+            for _ in range(300):
+                pump(100)
+                if str(musique) in md.sons or os.path.abspath(str(musique)) in md.sons:
+                    break
+            pump(300)
+            shot(md, "30-montage")
+            mtg = M.Montage.from_dict(p.montage)
+            saved = mtg.action(sid) == M.COUPER and len(mtg.pistes) == 1 and mtg.pistes[0].clips[0].boucle
+            wav_out = out / "montage-essai.wav"
+            for f in (wav_out, out / "montage-essai.mp3"):
+                f.unlink(missing_ok=True)
+            md.export_to(str(wav_out), quiet=True)
+            for _ in range(1200):
+                pump(100)
+                if wav_out.exists() and not (md.task and md.task.isRunning()):
+                    break
+            ok_wav = wav_out.exists()
+            detail = ""
+            if ok_wav:
+                raw = wav_out.read_bytes()
+                frames = (len(raw) - 44) // 4
+                data = np.frombuffer(raw[44:44 + frames * 4], "<i2").reshape(-1, 2)
+                duree = frames / 44100
+                coupe = M.plan(p.turns, mtg, md.duree_source).duree
+                ok_wav = abs(duree - coupe) < 0.5 and duree < md.duree_source - 0.3 and np.abs(data).max() > 1000
+                detail = f"{duree:.1f} s (entretien {md.duree_source:.1f} s, attendu {coupe:.1f} s)"
+            check("montage : couper un intervenant + musique en boucle + export WAV", saved and ok_wav, detail)
+            mp3 = out / "montage-essai.mp3"
+            md.export_to(str(mp3), quiet=True)
+            for _ in range(600):
+                pump(100)
+                if mp3.exists() and not (md.task and md.task.isRunning()):
+                    break
+            check("montage : export MP3", mp3.exists() and mp3.stat().st_size > 10000,
+                  f"{mp3.stat().st_size if mp3.exists() else 0} octets")
+            md.accept()
+            pump(200)
+            p.montage = {}
+            check("montage : l'original est intact", Path(p.audio_path).stat().st_size == original_size)
         if len(p.turns) > 1:
             window.editor.cards[1].time_btn.click()
             pump(1500)

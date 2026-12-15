@@ -213,6 +213,7 @@ class EditorPage(QWidget):
         menu.addAction("Audio original…", lambda: self.window.export_audio("original"))
         a = menu.addAction("Audio nettoyé (.wav)…", lambda: self.window.export_audio("nettoye"))
         a.setEnabled(self.window.cleaned_path() is not None)
+        menu.addAction("Montage audio (couper, musique)…", self.window.open_montage)
         menu.exec(self.export_btn.mapToGlobal(self.export_btn.rect().bottomLeft()))
 
     def refresh_header(self):
@@ -418,6 +419,7 @@ class MainWindow(QMainWindow):
         "avant_apres": ("Audio nettoyé / original", "Ctrl+B"),
         "nettoyage": ("Nettoyage audio", "Ctrl+L"),
         "attenuer": ("Atténuer un passage (toux, bruit)", "Ctrl+K"),
+        "montage": ("Montage audio (couper, musique de fond)", "Ctrl+M"),
         "raccourcis": ("Lexique des raccourcis", "Ctrl+/"),
         "maintien": ("Pédale : lecture tant que la touche est enfoncée", ""),
     }
@@ -490,6 +492,8 @@ class MainWindow(QMainWindow):
         self.a_attenuer = self._action(play_menu, "Atténuer un passage (toux, bruit)…",
                                        lambda: self.open_attenuation(self.player.position() - 2, self.player.position() + 2),
                                        sid="attenuer")
+        self.a_montage = self._action(play_menu, "Montage audio (couper, musique de fond)…", self.open_montage,
+                                      sid="montage")
 
         help_menu = self.menuBar().addMenu("&Aide")
         self._action(help_menu, "Modules d'IA (nettoyage audio)…", self.open_modules)
@@ -561,7 +565,7 @@ class MainWindow(QMainWindow):
     def _update_actions(self):
         has = self.project is not None
         for a in [self.a_save, self.a_save_as, self.a_find, self.a_speakers, self.a_rediarize, self.a_split,
-                  self.a_merge, self.a_cleaning, self.a_attenuer, self.a_next_doubt, self.a_prev_doubt, self.a_ok_doubt,
+                  self.a_merge, self.a_cleaning, self.a_attenuer, self.a_montage, self.a_next_doubt, self.a_prev_doubt, self.a_ok_doubt,
                   self.a_inaudible,
                   *self.export_actions]:
             a.setEnabled(has)
@@ -914,6 +918,22 @@ class MainWindow(QMainWindow):
         dialog.reverted.connect(self._cleaning_reverted)
         dialog.zones_changed.connect(self.apply_zones)
         dialog.exec()
+
+    # ----- montage audio -----
+    def open_montage(self):
+        p = self.project
+        if not p:
+            return
+        if not (p.audio_path and os.path.exists(p.audio_path)):
+            QMessageBox.warning(self, APP_NAME, "L'enregistrement original est introuvable : impossible de faire le montage.")
+            return
+        from .montage import MontageDialog
+
+        self.player.pause()
+        dialog = MontageDialog(self, p)
+        self._montage_dialog = dialog
+        dialog.exec()
+        self._montage_dialog = None
 
     # ----- passages atténués à la main -----
     def open_attenuation(self, debut: float, fin: float):
