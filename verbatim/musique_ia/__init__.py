@@ -154,7 +154,8 @@ def _env(hors_ligne: bool = False) -> dict:
         "UV_PYTHON_INSTALL_DIR": str(d / "python"),
         "UV_CACHE_DIR": str(d / "cache-uv"),
         "UV_LINK_MODE": "copy",
-        "UV_PYTHON_PREFERENCE": "only-managed",
+        "UV_PYTHON_PREFERENCE": "only-system",
+        "UV_PYTHON_DOWNLOADS": "manual",
         "HF_HOME": str(d / "huggingface"),
         "HF_HUB_DISABLE_TELEMETRY": "1",
         "HF_HUB_DISABLE_PROGRESS_BARS": "1",
@@ -215,6 +216,50 @@ def _cle_masquee(texte: str) -> str:
     return texte.replace(c, "hf_***") if c else texte
 
 
+def _est_lien(p: Path) -> bool:
+    """Lien symbolique ou « jonction » Windows (que certains ordinateurs refusent de traverser)."""
+    try:
+        if p.is_symlink():
+            return True
+        import stat
+
+        return bool(getattr(os.lstat(p), "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+    except OSError:
+        return True
+
+
+def _python_autonome(uv: Path, progress, cancel, journal: list[str]) -> Path:
+    """Un Python 3.11 complet dans un dossier ordinaire (sans jonction) : uv le télécharge,
+    puis on le range dans « musique/py ». Évite l'erreur Windows 448 (« point de montage
+    non approuvé ») sur les ordinateurs qui refusent de traverser les jonctions."""
+    from ..engine import log
+
+    d = dossier()
+    cible = d / "py"
+    exe = cible / ("python.exe" if sys.platform == "win32" else "bin/python3")
+    if exe.exists():
+        return exe
+    tmp = d / "python-telechargement"
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(d / "python", ignore_errors=True)   # ancien dossier géré par uv (jonctions)
+    proc = _popen([uv, "python", "install", "3.11", "--install-dir", tmp], d)
+    _suivre(proc, progress, cancel, "Téléchargement de Python", journal)
+    # uv peut échouer APRÈS avoir tout extrait (au moment de créer la jonction « 3.11 ») :
+    # le vrai dossier, au numéro de version complet, est utilisable.
+    trouves = sorted(p for p in tmp.glob("cpython-3.11.*") if p.is_dir() and not _est_lien(p)) if tmp.exists() else []
+    for dossier_py in reversed(trouves):
+        candidat = dossier_py / ("python.exe" if sys.platform == "win32" else "bin/python3")
+        if candidat.exists():
+            shutil.rmtree(cible, ignore_errors=True)
+            shutil.move(str(dossier_py), str(cible))
+            break
+    shutil.rmtree(tmp, ignore_errors=True)
+    if not exe.exists():
+        log("Musique IA : Python introuvable après téléchargement :\n" + "\n".join(journal[-40:]))
+        raise RuntimeError("Le téléchargement de Python pour le moteur de musique a échoué (voir le journal).")
+    return exe
+
+
 def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
     """Installe le moteur (une seule fois). Reprend où il en était si on relance."""
     from ..engine import Cancelled, _download, log
@@ -251,8 +296,11 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
     shutil.copyfile(Path(__file__).with_name("worker.py"), worker_path())
     # 2. l'environnement Python ; PyTorch pour carte NVIDIA si le modèle Medium est choisi
     if not python_env().exists() or not etat().get("env"):
-        progress("Installation de Python et de PyTorch (plusieurs Go, une seule fois)…", -1)
-        _suivre(_popen([uv, "sync", "--frozen", "--no-dev", "--python", "3.11"], sa3_dir()), progress, cancel,
+        progress("Installation de Python (une seule fois)…", -1)
+        py = _python_autonome(uv, progress, cancel, journal)
+        shutil.rmtree(sa3_dir() / ".venv", ignore_errors=True)   # un essai précédent inachevé
+        progress("Installation de PyTorch et de Stable Audio 3 (plusieurs Go, une seule fois)…", -1)
+        _suivre(_popen([uv, "sync", "--frozen", "--no-dev", "--python", py], sa3_dir()), progress, cancel,
                 "Installation du moteur de musique", journal)
         if not python_env().exists():
             log("Musique IA : échec de uv sync :\n" + "\n".join(journal[-60:]))

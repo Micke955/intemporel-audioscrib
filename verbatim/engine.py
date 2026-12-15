@@ -396,17 +396,34 @@ def _load_whisper(settings: Settings, progress: Progress, job: Job | None = None
     if settings.device == "auto" and not _cuda_available():
         devices = ["cpu"]
     last_error = None
+    threads = os.cpu_count() or 4
     for device in devices:
-        try:
-            compute = "float16" if device == "cuda" else "int8"
-            threads = os.cpu_count() or 4
-            model = WhisperModel(str(folder), device=device, compute_type=compute, cpu_threads=threads)
-            log(f"Modèle {name} chargé sur {device} ({compute})")
-            return model, device
-        except Exception as exc:  # carte graphique absente ou pilotes incomplets : on passe au processeur
-            last_error = exc
-            log(f"Chargement sur {device} impossible : {exc!r}")
+        for compute in _compute_types(device):
+            try:
+                model = WhisperModel(str(folder), device=device, compute_type=compute, cpu_threads=threads)
+                log(f"Modèle {name} chargé sur {device} ({compute})")
+                return model, device
+            except Exception as exc:  # format non géré par cette carte, ou pilotes incomplets : on essaie le suivant
+                last_error = exc
+                log(f"Chargement sur {device} ({compute}) impossible : {exc!r}")
     raise RuntimeError(f"Impossible de charger le modèle de transcription : {last_error}")
+
+
+def _compute_types(device: str) -> list[str]:
+    """Formats de calcul à essayer, du plus rapide au plus sûr. Les cartes NVIDIA anciennes
+    (GTX 10xx…) ne calculent pas efficacement en float16 : int8 ou float32 sur la carte reste
+    bien plus rapide que le processeur."""
+    if device != "cuda":
+        return ["int8"]
+    voulus = ["float16", "int8_float16", "int8_float32", "int8", "float32"]
+    try:
+        import ctranslate2
+
+        dispo = set(ctranslate2.get_supported_compute_types("cuda"))
+        choix = [c for c in voulus if c in dispo]
+        return choix or voulus
+    except Exception:
+        return voulus
 
 
 def _cuda_available() -> bool:
