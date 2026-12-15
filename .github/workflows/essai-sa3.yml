@@ -1,0 +1,40 @@
+name: Essai Stable Audio 3
+
+on:
+  push:
+    branches: [essai-sa3]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sa3:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Outils
+        run: python -m pip install uv
+      - name: Installation et essais (processeur seul)
+        shell: pwsh
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_TELEMETRY: "1"
+          PYTHONIOENCODING: utf-8
+        run: ./ci/essai_sa3.ps1
+      - name: Résultats (branche resultats-sa3)
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci\out\sa3 | Out-Null
+          git config user.name "verbatim-ci"
+          git config user.email "ci@verbatim.local"
+          git checkout --orphan resultats-sa3
+          git rm -rf --cached . | Out-Null
+          git add -f ci/out/sa3
+          git commit -m "Essai Stable Audio 3 ${{ github.sha }}" | Out-Null
+          git push -f origin resultats-sa3
