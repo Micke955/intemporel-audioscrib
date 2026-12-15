@@ -1,0 +1,41 @@
+name: Essai du moteur de musique (ACE-Step)
+
+on:
+  push:
+    branches: [essai-musique]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  musique:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Outils
+        run: python -m pip install numpy uv
+      - name: Installation complète et essais (processeur seul, pas de carte graphique ici)
+        env:
+          VERBATIM_DATA: ${{ runner.temp }}\donnees
+        run: python ci/essai_musique.py ci/out/musique
+      - name: Journal
+        if: always()
+        shell: pwsh
+        run: Copy-Item "${{ runner.temp }}\donnees\IntemporelAudioScrib\journal.txt" ci\out\musique\journal.txt -ErrorAction SilentlyContinue
+      - name: Résultats (branche resultats-musique)
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci\out\musique | Out-Null
+          git config user.name "verbatim-ci"
+          git config user.email "ci@verbatim.local"
+          git checkout --orphan resultats-musique
+          git rm -rf --cached . | Out-Null
+          git add -f ci/out/musique
+          git commit -m "Essai musique ${{ github.sha }}" | Out-Null
+          git push -f origin resultats-musique
