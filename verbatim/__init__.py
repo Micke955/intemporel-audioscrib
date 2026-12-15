@@ -1,4 +1,4 @@
 """IntemporelAudioScrib — transcription d'entretiens, entièrement sur l'ordinateur."""
 
-__version__ = "0.10.0"
+__version__ = "0.10.1"
 APP_NAME = "IntemporelAudioScrib"

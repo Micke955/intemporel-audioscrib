@@ -500,7 +500,7 @@ class MontageDialog(QDialog):
         layout.addWidget(self.progress)
         bar = QHBoxLayout()
         bar.setSpacing(10)
-        self.play_btn = button("Écouter le montage", icon_name="play", kind="primary")
+        self.play_btn = button("Écouter", icon_name="play", kind="primary")
         self.play_btn.setToolTip("Espace : lecture / pause (dans la timeline)")
         self.play_btn.clicked.connect(self.toggle_play)
         bar.addWidget(self.play_btn)
@@ -516,20 +516,23 @@ class MontageDialog(QDialog):
         self.zoom.setAccessibleName("Zoom de la timeline")
         self.zoom.valueChanged.connect(self._zoom)
         bar.addWidget(self.zoom)
-        ia = button("Créer une musique (IA)…", icon_name="sparkle")
+        ia = button("Musique IA…", icon_name="sparkle")
         ia.setToolTip("Une IA compose une musique de fond sans paroles, sur cet ordinateur (Stable Audio 3)")
         ia.clicked.connect(self.creer_musique)
         bar.addWidget(ia)
-        add = button("Ajouter une musique…", icon_name="plus")
+        add = button("Ajouter un son…", icon_name="plus")
         add.setToolTip("Musique de fond, bruitage… sur une nouvelle piste")
         add.clicked.connect(self.add_piste)
         bar.addWidget(add)
-        self.export_btn = button("Exporter le montage…", icon_name="download", kind="amber")
+        self.export_btn = button("Exporter…", icon_name="download", kind="amber")
+        self.export_btn.setToolTip("Exporter le montage en MP3 ou en WAV")
         self.export_btn.clicked.connect(self.export)
         bar.addWidget(self.export_btn)
         close = button("Fermer", kind="ghost")
         close.clicked.connect(self.accept)
         bar.addWidget(close)
+        for b in (self.play_btn, ia, add, self.export_btn, close):   # jamais de texte coupé
+            b.setMinimumWidth(b.sizeHint().width() + 8)
         layout.addLayout(bar)
 
         self.player = QMediaPlayer(self)
@@ -927,7 +930,7 @@ class MontageDialog(QDialog):
 
     def _play_state(self, state):
         playing = state == QMediaPlayer.PlayingState
-        self.play_btn.setText("Pause" if playing else "Écouter le montage")
+        self.play_btn.setText("Pause" if playing else "Écouter")
         self.play_btn.setIcon(icon("pause" if playing else "play", theme.BG, 18))
 
     def _update_time(self):
