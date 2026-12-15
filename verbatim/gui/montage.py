@@ -31,10 +31,10 @@ from .widgets import button, icon, label
 
 RULER = 28
 ROW = 62
-HEADER_W = 196
+HEADER_W = 236
 SNAP_PX = 8
 AUDIO_FILTER = "Audio (*.mp3 *.wav *.m4a *.aac *.flac *.ogg *.opus *.wma *.aif *.aiff);;Tous les fichiers (*)"
-PISTE_COULEURS = ["#f5c451", "#5ee0a8", "#ff8fa3", "#7cc7ff", "#c4b5fd"]
+PISTE_COULEURS = ["#5ee0a8", "#7cc7ff", "#ff8fa3", "#f5c451", "#c4b5fd"]
 
 
 def _couleur_piste(i: int) -> str:
@@ -338,18 +338,23 @@ class PisteHeader(QFrame):
         row.setContentsMargins(10, 4, 6, 4)
         row.setSpacing(4)
         if piste is None:
-            tag = label("V1", "badge")
+            tag = QLabel("V1")
+            tag.setFixedSize(30, 22)
+            tag.setAlignment(Qt.AlignCenter)
+            tag.setStyleSheet(f"color:{theme.TEXT}; background:{theme.VIOLET}; border-radius:6px; font-weight:700;")
             row.addWidget(tag)
-            row.addWidget(label("Voix (entretien)", "h3"), 1)
+            row.addWidget(label("Voix", "h3"), 1)
             return
         color = _couleur_piste(index - 1)
         tag = QLabel(f"A{index}")
-        tag.setStyleSheet(f"color:{theme.AMBER_INK}; background:{color}; border-radius:6px; padding:1px 6px; "
-                          "font-weight:700;")
+        tag.setFixedSize(30, 22)
+        tag.setAlignment(Qt.AlignCenter)
+        tag.setStyleSheet(f"color:{theme.BG}; background:{color}; border-radius:6px; font-weight:700;")
         row.addWidget(tag)
         name = QLineEdit(piste.nom)
         name.setToolTip("Nom de la piste")
-        name.setStyleSheet("background:transparent; border:1px solid transparent; font-weight:600;")
+        name.setMinimumWidth(90)
+        name.setStyleSheet("background:transparent; border:1px solid transparent; font-weight:600; padding:0 2px;")
         name.editingFinished.connect(lambda: dialog.rename_piste(piste, name.text()))
         row.addWidget(name, 1)
         mute = QPushButton("M")
@@ -358,18 +363,21 @@ class PisteHeader(QFrame):
         mute.setFixedSize(26, 26)
         mute.setToolTip("Rendre la piste muette")
         mute.setAccessibleName(f"Muet {piste.nom}")
-        mute.setStyleSheet("QPushButton{border-radius:6px; font-weight:700;} "
+        mute.setStyleSheet(f"QPushButton{{border-radius:6px; font-weight:700; color:{theme.TEXT}; "
+                           f"background:{theme.RAISED}; border:1px solid {theme.LINE_STRONG}; padding:0;}} "
                            f"QPushButton:checked{{background:{theme.AMBER}; color:{theme.AMBER_INK};}}")
         mute.toggled.connect(lambda on: dialog.mute_piste(piste, on))
         row.addWidget(mute)
         add = QPushButton()
         add.setObjectName("tinyAction")
+        add.setFixedSize(26, 26)
         add.setIcon(icon("plus", theme.TEXT_SOFT, 16))
         add.setToolTip("Ajouter un clip sur cette piste (à la tête de lecture)")
         add.clicked.connect(lambda: dialog.add_clip(piste))
         row.addWidget(add)
         rm = QPushButton()
         rm.setObjectName("tinyAction")
+        rm.setFixedSize(26, 26)
         rm.setIcon(icon("trash", theme.TEXT_SOFT, 16))
         rm.setToolTip("Supprimer la piste du montage (le fichier reste sur l'ordinateur)")
         rm.clicked.connect(lambda: dialog.remove_piste(piste))
@@ -504,11 +512,11 @@ class MontageDialog(QDialog):
         bar.addWidget(label("Zoom", "muted"))
         self.zoom = QSlider(Qt.Horizontal)
         self.zoom.setRange(1, 60)
-        self.zoom.setFixedWidth(140)
+        self.zoom.setFixedWidth(110)
         self.zoom.setAccessibleName("Zoom de la timeline")
         self.zoom.valueChanged.connect(self._zoom)
         bar.addWidget(self.zoom)
-        add = button("Ajouter une piste audio…", icon_name="plus")
+        add = button("Ajouter une musique…", icon_name="plus")
         add.setToolTip("Musique de fond, bruitage… sur une nouvelle piste")
         add.clicked.connect(self.add_piste)
         bar.addWidget(add)
