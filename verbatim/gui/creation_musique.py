@@ -158,7 +158,7 @@ class CreationMusiqueDialog(QDialog):
         h.addWidget(autre)
         self.resultat.hide()
         c.addWidget(self.resultat)
-        supp = button("Supprimer le moteur de musique (libère environ 10 Go)", icon_name="trash", kind="ghost")
+        supp = button(f"Supprimer le moteur de musique (libère environ {MI.TAILLE_ESTIMEE_GO} Go)", icon_name="trash", kind="ghost")
         supp.clicked.connect(self._supprimer)
         c.addWidget(supp, 0, Qt.AlignLeft)
         return w
