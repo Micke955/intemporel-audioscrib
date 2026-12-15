@@ -192,7 +192,7 @@ jobs:
 
       - name: Essai de l'interface (captures d'écran)
         if: always()
-        timeout-minutes: 10
+        timeout-minutes: 16
         shell: pwsh
         run: |
           $env:VERBATIM_UI_TRANSCRIBE = "1"

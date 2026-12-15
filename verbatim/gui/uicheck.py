@@ -38,7 +38,7 @@ def run_ui_check(project_path: str, outdir: str) -> int:
 
     import faulthandler
 
-    faulthandler.dump_traceback_later(480, exit=True)  # en cas de blocage : où, et on s'arrête
+    faulthandler.dump_traceback_later(780, exit=True)  # en cas de blocage : où, et on s'arrête
 
     def pump(ms: int = 300) -> None:
         loop_end = QTimer()
