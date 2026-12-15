@@ -276,6 +276,8 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
             log("Musique IA : échec du téléchargement du modèle :\n" + _cle_masquee("\n".join(journal[-60:])))
             raise RuntimeError(fin.get("erreur") or "Le téléchargement du modèle de musique a échoué.")
         _set_etat(telecharge=m, carte=fin.get("carte"), cuda=fin.get("cuda"))
+    # cache de morceaux du téléchargement (doublon du modèle) : inutile une fois le modèle en place
+    shutil.rmtree(d / "huggingface" / "xet", ignore_errors=True)
     _set_etat(modele=m, complet=True, commit=SA3_COMMIT)
     log(f"Musique IA : Stable Audio 3 ({m}) installé, calcul sur {etat().get('carte')}")
 

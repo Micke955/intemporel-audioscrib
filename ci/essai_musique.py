@@ -41,6 +41,16 @@ for p in MI.dossier().rglob("*"):
     except OSError:
         pass
 rapport["taille_go"] = round(taille / 1e9, 2)
+detail = {}
+for p in MI.dossier().rglob("*"):
+    try:
+        if p.is_file():
+            rel = p.relative_to(MI.dossier()).parts
+            cle_d = "/".join(rel[:3]) if rel[0] in ("sa3", "huggingface") else rel[0]
+            detail[cle_d] = detail.get(cle_d, 0) + p.stat().st_size
+    except (OSError, ValueError):
+        pass
+rapport["detail_go"] = {k: round(v / 1e9, 2) for k, v in sorted(detail.items(), key=lambda x: -x[1])[:15]}
 rapport["essais"] = []
 if rapport.get("installe"):
     for nom, cle_style in (("piano", "Piano doux et nostalgique"), ("cordes", "Cordes émouvantes")):
