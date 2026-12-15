@@ -38,10 +38,24 @@ def telecharger(modele: str) -> None:
         hf_hub_download(depot, f.path)          # dans le cache de HF_HOME : retrouvé hors ligne ensuite
         fait += f.size
     dire(etape=texte, v=1.0)
+    _sans_doublon(depot)
     import torch
 
     dire(fini=depot, cuda=torch.cuda.is_available(),
          carte=torch.cuda.get_device_name(0) if torch.cuda.is_available() else "processeur")
+
+
+def _sans_doublon(depot: str) -> None:
+    """Sous Windows sans liens symboliques, le cache Hugging Face garde chaque fichier en double
+    (blobs + snapshots) : on supprime les blobs, les copies des snapshots suffisent hors ligne."""
+    import shutil
+
+    from huggingface_hub import constants
+
+    racine = Path(constants.HF_HUB_CACHE) / ("models--" + depot.replace("/", "--"))
+    snaps = [f for f in (racine / "snapshots").rglob("*") if f.is_file() or f.is_symlink()]
+    if snaps and not any(f.is_symlink() for f in snaps):
+        shutil.rmtree(racine / "blobs", ignore_errors=True)
 
 
 def generer(modele: str, params: dict, sortie: Path) -> None:
