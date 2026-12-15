@@ -517,7 +517,7 @@ class MontageDialog(QDialog):
         self.zoom.valueChanged.connect(self._zoom)
         bar.addWidget(self.zoom)
         ia = button("Créer une musique (IA)…", icon_name="sparkle")
-        ia.setToolTip("Une IA compose une musique de fond sans paroles, sur cet ordinateur (ACE-Step 1.5)")
+        ia.setToolTip("Une IA compose une musique de fond sans paroles, sur cet ordinateur (Stable Audio 3)")
         ia.clicked.connect(self.creer_musique)
         bar.addWidget(ia)
         add = button("Ajouter une musique…", icon_name="plus")

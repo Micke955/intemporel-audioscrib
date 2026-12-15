@@ -1,6 +1,7 @@
-"""Essai du moteur de musique (ACE-Step 1.5) sur la machine d'essai Windows (sans carte graphique) :
-installation complète comme chez l'utilisateur, puis création de quelques musiques courtes."""
+"""Essai du moteur de musique (Stable Audio 3) sur la machine d'essai Windows : installation complète
+comme chez l'utilisateur (modèle choisi par MUSIQUE_MODELE), puis création de quelques musiques."""
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -10,7 +11,8 @@ from verbatim import musique_ia as MI  # noqa: E402
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "ci/out/musique")
 out.mkdir(parents=True, exist_ok=True)
-rapport = {"uv": str(MI.uv_exe())}
+modele = os.environ.get("MUSIQUE_MODELE") or MI.modele_conseille()
+rapport = {"uv": str(MI.uv_exe()), "modele": modele, "cle": bool(MI.cle())}
 dernier = {"t": 0.0}
 
 
@@ -23,9 +25,10 @@ def progress(texte, v):
 
 t0 = time.time()
 try:
-    MI.installer(progress)
+    MI.installer(progress, modele_choisi=modele)
     rapport["installation_s"] = round(time.time() - t0)
     rapport["installe"] = MI.installe()
+    rapport["etat"] = MI.etat()
 except Exception as exc:
     rapport["installation_erreur"] = repr(exc)
     rapport["installation_s"] = round(time.time() - t0)
@@ -38,22 +41,13 @@ for p in MI.dossier().rglob("*"):
     except OSError:
         pass
 rapport["taille_go"] = round(taille / 1e9, 2)
-
-import os  # noqa: E402
-
-COMPLET = os.environ.get("MUSIQUE_COMPLET") == "1"
-essais = [("piano", MI.STYLES["Piano doux et nostalgique"], 45), ("accordeon", MI.STYLES["Accordéon, bal d'autrefois"], 45),
-          ("guitare", MI.STYLES["Guitare acoustique chaleureuse"], 45)]
-rapport["complet"] = COMPLET
 rapport["essais"] = []
 if rapport.get("installe"):
-    for nom, desc, duree in essais:
+    for nom, cle_style in (("piano", "Piano doux et nostalgique"), ("cordes", "Cordes émouvantes")):
         t1 = time.time()
         try:
-            fin = MI.creer(desc, duree, out / f"{'ace-xl' if COMPLET else 'ace'}-{nom}.wav", progress, graine=42,
-                           complet=COMPLET)
-            rapport["essais"].append({"nom": nom, "ok": True, "duree_demandee": duree,
-                                      "temps_total_s": round(time.time() - t1), **fin})
+            fin = MI.creer(MI.STYLES[cle_style], 30, out / f"app-{modele}-{nom}.wav", progress, graine=7)
+            rapport["essais"].append({"nom": nom, "ok": True, "temps_total_s": round(time.time() - t1), **fin})
         except Exception as exc:
             rapport["essais"].append({"nom": nom, "ok": False, "erreur": repr(exc), "temps_total_s": round(time.time() - t1)})
 (out / "rapport.json").write_text(json.dumps(rapport, indent=1, ensure_ascii=False), encoding="utf-8")

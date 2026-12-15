@@ -1,4 +1,4 @@
-name: Essai du moteur de musique (ACE-Step)
+name: Essai du moteur de musique (Stable Audio 3)
 
 on:
   push:
@@ -22,7 +22,8 @@ jobs:
       - name: Installation complète et essais (processeur seul, pas de carte graphique ici)
         env:
           VERBATIM_DATA: ${{ runner.temp }}\donnees
-          MUSIQUE_COMPLET: "1"
+          MUSIQUE_MODELE: medium
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python ci/essai_musique.py ci/out/musique
       - name: Journal
         if: always()

@@ -1,11 +1,14 @@
-"""Création de musique de fond par IA, sur cet ordinateur (ACE-Step 1.5, licence MIT).
+"""Création de musique de fond par IA, sur cet ordinateur : Stable Audio 3 (Stability AI).
 
-Le moteur est un module facultatif : à la première utilisation, le logiciel installe dans son
-dossier de données un environnement Python séparé (uv, PyTorch pour cartes NVIDIA, ACE-Step) puis
-le modèle (environ 5 Go). Ensuite tout fonctionne hors ligne. Le logiciel lance ``worker.py``
-dans cet environnement et lit sa progression ligne par ligne.
+* Avec une carte graphique NVIDIA : modèle « Medium » (le meilleur modèle téléchargeable pour la
+  musique instrumentale, quelques secondes par musique).
+* Sans carte graphique : modèle « Small-Music » (plus léger, tourne sur le processeur).
 
-Rien n'est envoyé sur Internet : seule la description de la musique est utilisée, en local."""
+Le moteur est un module facultatif : à la première utilisation, le logiciel installe dans son dossier
+de données un environnement Python séparé (uv, PyTorch, Stable Audio 3) puis le modèle. Le
+téléchargement du modèle demande une clé d'accès Hugging Face (gratuite) et l'acceptation de sa
+licence ; ensuite tout fonctionne hors ligne. Rien n'est envoyé : seule la description de la musique
+est utilisée, en local. « Powered by Stability AI »."""
 from __future__ import annotations
 
 import json
@@ -17,10 +20,16 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-ACE_COMMIT = "2e59c9d00d62c86ddb3d3b779203a20663f001f7"
-ACE_URL = f"https://codeload.github.com/ace-step/ACE-Step-1.5/zip/{ACE_COMMIT}"
-TAILLE_ESTIMEE_GO = 13
-LICENCE = "MIT (code et modèle), entraîné sur des musiques libres de droits selon ses auteurs"
+SA3_COMMIT = "4007b6f2987bcb760626c2b4ae3e3541753984e9"
+SA3_URL = f"https://codeload.github.com/Stability-AI/stable-audio-3/zip/{SA3_COMMIT}"
+TORCH_CUDA_INDEX = "https://download.pytorch.org/whl/cu126"
+TORCH_VERSIONS = ("torch==2.7.1", "torchaudio==2.7.1")
+LICENCE = ("Stability AI Community License : les musiques créées t'appartiennent et peuvent être utilisées, "
+           "y compris commercialement, tant que le chiffre d'affaires reste sous 1 million de dollars par an. "
+           "Modèle entraîné sur des données sous licence. Powered by Stability AI.")
+PAGES_LICENCE = {"medium": "https://huggingface.co/stabilityai/stable-audio-3-medium",
+                 "small-music": "https://huggingface.co/stabilityai/stable-audio-3-small-music"}
+TAILLE_GO = {"medium": 9, "small-music": 5}
 
 STYLES = {
     "Piano doux et nostalgique": "soft nostalgic solo piano, slow tempo, gentle, warm, emotional, calm background music",
@@ -31,6 +40,7 @@ STYLES = {
     "Jazz feutré": "soft jazz trio, brushed drums, upright bass, mellow piano, relaxed, late night, instrumental",
     "Boîte à musique": "music box lullaby, delicate, tender, childhood memories, slow, instrumental",
 }
+NEGATIF = "vocals, singing, voice, lyrics, speech, distorted, low quality, noisy"
 
 
 def dossier() -> Path:
@@ -41,16 +51,12 @@ def dossier() -> Path:
     return d
 
 
-def ace_dir() -> Path:
-    return dossier() / "ace"
-
-
-def ckpt_dir() -> Path:
-    return dossier() / "checkpoints"
+def sa3_dir() -> Path:
+    return dossier() / "sa3"
 
 
 def python_env() -> Path:
-    v = ace_dir() / ".venv"
+    v = sa3_dir() / ".venv"
     return v / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 
@@ -58,13 +64,68 @@ def worker_path() -> Path:
     return dossier() / "worker.py"
 
 
-def installe() -> bool:
-    return (dossier() / ".complet").exists() and python_env().exists() and (ckpt_dir() / ".complet").exists()
+def _etat_path() -> Path:
+    return dossier() / "etat.json"
 
+
+def etat() -> dict:
+    try:
+        return json.loads(_etat_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _set_etat(**k) -> None:
+    e = etat()
+    e.update(k)
+    _etat_path().write_text(json.dumps(e, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def _gpu() -> bool:
+    try:
+        from ..engine import _cuda_available
+
+        return bool(_cuda_available())
+    except Exception:
+        return False
+
+
+def modele_conseille() -> str:
+    return "medium" if _gpu() else "small-music"
+
+
+def modele() -> str:
+    return etat().get("modele") or modele_conseille()
+
+
+def installe() -> bool:
+    e = etat()
+    return bool(e.get("complet")) and python_env().exists() and e.get("modele") in TAILLE_GO
+
+
+# ---------------------------------------------------------------- clé Hugging Face
+
+def _cle_path() -> Path:
+    return dossier() / "cle-huggingface.txt"
+
+
+def cle() -> str:
+    try:
+        return _cle_path().read_text(encoding="utf-8").strip()
+    except OSError:
+        return os.environ.get("HF_TOKEN", "").strip()
+
+
+def enregistrer_cle(valeur: str) -> None:
+    valeur = valeur.strip()
+    if valeur:
+        _cle_path().write_text(valeur, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- lancement des programmes
 
 def uv_exe() -> Path | None:
     """uv est livré avec le logiciel (dossier du programme), sinon cherché sur l'ordinateur."""
-    noms = ["uv.exe", "uv"]
     bases = []
     if getattr(sys, "frozen", False):
         bases.append(Path(sys.executable).parent)
@@ -72,7 +133,7 @@ def uv_exe() -> Path | None:
             bases.append(Path(sys._MEIPASS))
     bases.append(Path(__file__).resolve().parent)
     for b in bases:
-        for n in noms:
+        for n in ("uv.exe", "uv"):
             if (b / n).exists():
                 return b / n
     found = shutil.which("uv")
@@ -86,7 +147,7 @@ def uv_exe() -> Path | None:
         return None
 
 
-def _env() -> dict:
+def _env(hors_ligne: bool = False) -> dict:
     env = dict(os.environ)
     d = dossier()
     env.update({
@@ -94,20 +155,25 @@ def _env() -> dict:
         "UV_CACHE_DIR": str(d / "cache-uv"),
         "UV_LINK_MODE": "copy",
         "UV_PYTHON_PREFERENCE": "only-managed",
-        "HF_HOME": str(d / "cache-hf"),
+        "HF_HOME": str(d / "huggingface"),
         "HF_HUB_DISABLE_TELEMETRY": "1",
+        "HF_HUB_DISABLE_PROGRESS_BARS": "1",
         "PYTHONIOENCODING": "utf-8",
         "PYTHONUNBUFFERED": "1",
-        "ACESTEP_CHECKPOINTS_DIR": str(ckpt_dir()),
     })
+    if hors_ligne:
+        env["HF_HUB_OFFLINE"] = "1"
+        env.pop("HF_TOKEN", None)
+    elif cle():
+        env["HF_TOKEN"] = cle()
     for k in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV"):
         env.pop(k, None)
     return env
 
 
-def _popen(cmd: list[str], cwd: Path | None = None) -> subprocess.Popen:
+def _popen(cmd: list, cwd: Path | None = None, hors_ligne: bool = False) -> subprocess.Popen:
     flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-    return subprocess.Popen([str(c) for c in cmd], cwd=str(cwd) if cwd else None, env=_env(),
+    return subprocess.Popen([str(c) for c in cmd], cwd=str(cwd) if cwd else None, env=_env(hors_ligne),
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace", bufsize=1, creationflags=flags)
 
@@ -140,11 +206,17 @@ def _suivre(proc: subprocess.Popen, progress, cancel, etape: str, journal: list[
     proc.wait()
     if cancel and cancel():
         raise Cancelled()
+    fin["code"] = proc.returncode
     return fin
 
 
-def installer(progress, cancel=None) -> None:
-    """Installe le moteur (une seule fois, environ 10 Go). Reprend où il en était si on relance."""
+def _cle_masquee(texte: str) -> str:
+    c = cle()
+    return texte.replace(c, "hf_***") if c else texte
+
+
+def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
+    """Installe le moteur (une seule fois). Reprend où il en était si on relance."""
     from ..engine import Cancelled, _download, log
 
     class _Job:
@@ -152,50 +224,64 @@ def installer(progress, cancel=None) -> None:
             if cancel and cancel():
                 raise Cancelled()
 
+    m = modele_choisi or modele_conseille()
     uv = uv_exe()
     if uv is None:
         raise RuntimeError("Le programme d'installation « uv » est introuvable dans le logiciel.")
+    if not cle():
+        raise RuntimeError("Il faut d'abord indiquer ta clé d'accès Hugging Face.")
     d = dossier()
+    for ancien in ("ace", "checkpoints", "cache-hf"):  # ancien moteur (ACE-Step) : on libère la place
+        shutil.rmtree(d / ancien, ignore_errors=True)
+    for ancien in (".complet", ".env-ok"):
+        (d / ancien).unlink(missing_ok=True)
     journal: list[str] = []
-    # 1. le code d'ACE-Step (version figée)
-    if not (ace_dir() / "pyproject.toml").exists():
-        zf = d / "ace-step.zip"
-        _download(ACE_URL, zf, "Téléchargement d'ACE-Step 1.5", progress, _Job())
-        progress("Décompression d'ACE-Step…", -1)
+    # 1. le code de Stable Audio 3 (version figée)
+    if not (sa3_dir() / "pyproject.toml").exists():
+        zf = d / "stable-audio-3.zip"
+        _download(SA3_URL, zf, "Téléchargement de Stable Audio 3", progress, _Job())
+        progress("Décompression…", -1)
         with tempfile.TemporaryDirectory(dir=d) as tmp:
             with zipfile.ZipFile(zf) as z:
                 z.extractall(tmp)
             top = next(Path(tmp).iterdir())
-            if ace_dir().exists():
-                shutil.rmtree(ace_dir(), ignore_errors=True)
-            shutil.move(str(top), str(ace_dir()))
+            shutil.rmtree(sa3_dir(), ignore_errors=True)
+            shutil.move(str(top), str(sa3_dir()))
         zf.unlink(missing_ok=True)
     shutil.copyfile(Path(__file__).with_name("worker.py"), worker_path())
-    # 2. l'environnement Python (PyTorch pour cartes NVIDIA…), ~ 5 Go
-    if not python_env().exists() or not (d / ".env-ok").exists():
-        progress("Installation de Python et PyTorch pour la carte graphique (plusieurs Go, une seule fois)…", -1)
-        fin = _suivre(_popen([uv, "sync", "--frozen", "--no-dev", "--python", "3.11"], ace_dir()), progress, cancel,
-                      "Installation du moteur de musique", journal)
+    # 2. l'environnement Python ; PyTorch pour carte NVIDIA si le modèle Medium est choisi
+    if not python_env().exists() or not etat().get("env"):
+        progress("Installation de Python et de PyTorch (plusieurs Go, une seule fois)…", -1)
+        _suivre(_popen([uv, "sync", "--frozen", "--no-dev", "--python", "3.11"], sa3_dir()), progress, cancel,
+                "Installation du moteur de musique", journal)
         if not python_env().exists():
             log("Musique IA : échec de uv sync :\n" + "\n".join(journal[-60:]))
             raise RuntimeError("L'installation du moteur de musique a échoué (voir le journal de diagnostic).")
-        (d / ".env-ok").write_text("ok", encoding="utf-8")
-        shutil.rmtree(d / "cache-uv", ignore_errors=True)   # paquets déjà installés : le cache ne sert plus
-    # 3. le modèle (~ 5 Go)
-    if not (ckpt_dir() / ".complet").exists():
-        fin = _suivre(_popen([python_env(), worker_path(), "telecharger", "--ckpt", ckpt_dir()], ace_dir()),
+        _set_etat(env=True, torch_cuda=False)
+    if m == "medium" and sys.platform == "win32" and not etat().get("torch_cuda"):
+        progress("Installation de PyTorch pour la carte graphique NVIDIA (environ 2,5 Go)…", -1)
+        fin = _suivre(_popen([uv, "pip", "install", "--python", python_env(), "--index-url", TORCH_CUDA_INDEX,
+                              "--reinstall-package", "torch", "--reinstall-package", "torchaudio", *TORCH_VERSIONS],
+                             sa3_dir()), progress, cancel, "PyTorch pour carte graphique", journal)
+        if fin.get("code"):
+            log("Musique IA : échec de PyTorch CUDA :\n" + "\n".join(journal[-60:]))
+            raise RuntimeError("L'installation de PyTorch pour la carte graphique a échoué (voir le journal).")
+        _set_etat(torch_cuda=True)
+    shutil.rmtree(d / "cache-uv", ignore_errors=True)   # paquets installés : le cache ne sert plus
+    # 3. le modèle (clé Hugging Face nécessaire)
+    if etat().get("telecharge") != m:
+        fin = _suivre(_popen([python_env(), worker_path(), "telecharger", "--modele", m], sa3_dir()),
                       progress, cancel, "Téléchargement du modèle", journal)
-        if "erreur" in fin or not (ckpt_dir() / ".complet").exists():
-            log("Musique IA : échec du téléchargement du modèle :\n" + "\n".join(journal[-60:]))
+        if "erreur" in fin or fin.get("code"):
+            log("Musique IA : échec du téléchargement du modèle :\n" + _cle_masquee("\n".join(journal[-60:])))
             raise RuntimeError(fin.get("erreur") or "Le téléchargement du modèle de musique a échoué.")
-    shutil.rmtree(d / "cache-hf", ignore_errors=True)
-    (d / ".complet").write_text(ACE_COMMIT, encoding="utf-8")
-    log("Musique IA : moteur ACE-Step 1.5 installé")
+        _set_etat(telecharge=m, carte=fin.get("carte"), cuda=fin.get("cuda"))
+    _set_etat(modele=m, complet=True, commit=SA3_COMMIT)
+    log(f"Musique IA : Stable Audio 3 ({m}) installé, calcul sur {etat().get('carte')}")
 
 
-def creer(description: str, duree: float, sortie: str | Path, progress=None, cancel=None, graine: int = -1,
-          bpm: int | None = None, complet: bool = False) -> dict:
-    """Compose une musique instrumentale de `duree` secondes (10 à 600) dans `sortie` (WAV)."""
+def creer(description: str, duree: float, sortie: str | Path, progress=None, cancel=None, graine: int = -1) -> dict:
+    """Compose une musique instrumentale de `duree` secondes dans `sortie` (WAV stéréo 44,1 kHz)."""
     from ..engine import log
 
     if not installe():
@@ -203,21 +289,25 @@ def creer(description: str, duree: float, sortie: str | Path, progress=None, can
     shutil.copyfile(Path(__file__).with_name("worker.py"), worker_path())  # toujours la version du logiciel
     sortie = Path(sortie).resolve()
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    params = {"caption": description, "duree": max(10.0, min(600.0, float(duree))), "graine": int(graine)}
-    if bpm:
-        params["bpm"] = int(bpm)
-    if complet:
-        params["complet"] = True
+    params = {"prompt": description, "duree": float(duree), "graine": int(graine), "negatif": NEGATIF}
     journal: list[str] = []
-    fin = _suivre(_popen([python_env(), worker_path(), "generer", "--ckpt", ckpt_dir(),
-                          "--params", json.dumps(params, ensure_ascii=False), "--sortie", sortie], ace_dir()),
-                  progress, cancel, "", journal)
+    m = modele()
+    fin = _suivre(_popen([python_env(), worker_path(), "generer", "--modele", m,
+                          "--params", json.dumps(params, ensure_ascii=False), "--sortie", sortie], sa3_dir(),
+                         hors_ligne=True), progress, cancel, "", journal)
     if "erreur" in fin or not sortie.exists():
         log("Musique IA : échec de la création :\n" + "\n".join(journal[-80:]))
         raise RuntimeError(fin.get("erreur") or "La musique n'a pas pu être créée (voir le journal de diagnostic).")
-    log(f"Musique IA : {sortie.name} créée en {fin.get('duree_calcul')} s sur {fin.get('carte')}")
+    log(f"Musique IA : {sortie.name} créée en {fin.get('duree_calcul')} s ({m}, {fin.get('carte')})")
     return fin
 
 
+def duree_max() -> float:
+    return 380.0 if modele() == "medium" else 120.0
+
+
 def supprimer() -> None:
+    cle_actuelle = cle()
     shutil.rmtree(dossier(), ignore_errors=True)
+    if cle_actuelle:   # on garde la clé : pas besoin de la redemander
+        enregistrer_cle(cle_actuelle)
