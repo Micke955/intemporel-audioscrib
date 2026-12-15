@@ -1,0 +1,7 @@
+installation : 39 s
+medium piano : 573 s, fichier=True
+medium accordeon : 335 s, fichier=True
+medium guitare : 333 s, fichier=True
+small-music piano : 85 s, fichier=True
+small-music accordeon : 41 s, fichier=True
+small-music guitare : 41 s, fichier=True
