@@ -289,7 +289,7 @@ class PersonPage(QWidget):
             pic.setPixmap(icon(ico, theme.AMBER, 20).pixmap(20, 20))
             pic.setFixedSize(40, 40)
             pic.setAlignment(Qt.AlignCenter)
-            pic.setStyleSheet("background:#2a2210; border-radius:12px;")
+            pic.setStyleSheet("background:#111815; border:1px solid #2F4540; border-radius:2px;")
             row.addWidget(pic)
             texts = QVBoxLayout()
             texts.setSpacing(2)

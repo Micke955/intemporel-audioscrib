@@ -57,12 +57,15 @@ jobs:
         run: |
           $base = "https://raw.githubusercontent.com/google/fonts/main/ofl"
           $dest = "verbatim/resources/fonts"
-          foreach ($f in @(@("spacegrotesk", "SpaceGrotesk[wght].ttf", "SpaceGrotesk.ttf"), @("jetbrainsmono", "JetBrainsMono[wght].ttf", "JetBrainsMono.ttf"))) {
+          foreach ($f in @(@("spacegrotesk", "SpaceGrotesk[wght].ttf", "SpaceGrotesk.ttf"), @("jetbrainsmono", "JetBrainsMono[wght].ttf", "JetBrainsMono.ttf"), @("inter", "Inter[opsz,wght].ttf", "Inter.ttf"), @("newsreader", "Newsreader[opsz,wght].ttf", "Newsreader.ttf"), @("newsreader", "Newsreader-Italic[opsz,wght].ttf", "Newsreader-Italic.ttf"), @("ibmplexmono", "IBMPlexMono-Regular.ttf", "IBMPlexMono-Regular.ttf"), @("ibmplexmono", "IBMPlexMono-Medium.ttf", "IBMPlexMono-Medium.ttf"))) {
             try { Invoke-WebRequest -Uri "$base/$($f[0])/$([uri]::EscapeDataString($f[1]))" -OutFile "$dest/$($f[2])" -TimeoutSec 60 }
             catch { Write-Host "Police $($f[2]) indisponible : $_" }
           }
           try { Invoke-WebRequest -Uri "$base/spacegrotesk/OFL.txt" -OutFile "$dest/LICENCE-SpaceGrotesk.txt" } catch {}
           try { Invoke-WebRequest -Uri "$base/jetbrainsmono/OFL.txt" -OutFile "$dest/LICENCE-JetBrainsMono.txt" } catch {}
+          try { Invoke-WebRequest -Uri "$base/inter/OFL.txt" -OutFile "$dest/LICENCE-Inter.txt" } catch {}
+          try { Invoke-WebRequest -Uri "$base/newsreader/OFL.txt" -OutFile "$dest/LICENCE-Newsreader.txt" } catch {}
+          try { Invoke-WebRequest -Uri "$base/ibmplexmono/OFL.txt" -OutFile "$dest/LICENCE-IBMPlexMono.txt" } catch {}
           Get-ChildItem $dest
 
       - name: Tests de la logique

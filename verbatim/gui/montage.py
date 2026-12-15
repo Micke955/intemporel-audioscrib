@@ -34,7 +34,7 @@ ROW = 62
 HEADER_W = 236
 SNAP_PX = 8
 AUDIO_FILTER = "Audio (*.mp3 *.wav *.m4a *.aac *.flac *.ogg *.opus *.wma *.aif *.aiff);;Tous les fichiers (*)"
-PISTE_COULEURS = ["#5ee0a8", "#7cc7ff", "#ff8fa3", "#f5c451", "#c4b5fd"]
+PISTE_COULEURS = ["#95B3A6", "#D9A7A0", "#C97A63", "#C9B37A", "#9FB0C8"]
 
 
 def _couleur_piste(i: int) -> str:
@@ -121,7 +121,7 @@ class Timeline(QWidget):
         self._ruler(qp)
         for i in range(1 + len(self.d.montage.pistes)):
             r = self.row_rect(i)
-            qp.fillRect(r, QColor(theme.CARD if i % 2 == 0 else "#130e27"))
+            qp.fillRect(r, QColor(theme.CARD if i % 2 == 0 else "#0F1014"))
             qp.setPen(QPen(QColor(theme.LINE), 1))
             qp.drawLine(r.bottomLeft(), r.bottomRight())
         self._voix(qp)
@@ -179,7 +179,7 @@ class Timeline(QWidget):
                 color.setAlpha(170)
                 qp.fillRect(rect, color)
         # repères des coupes
-        qp.setPen(QPen(QColor("#ff6b81"), 2))
+        qp.setPen(QPen(QColor("#F2D9DD"), 2))
         for a, _ in pl.coupes:
             x = self.x(pl.vers_montage(a))
             qp.drawLine(QPointF(x, r.top() + 4), QPointF(x, r.bottom() - 4))
@@ -189,10 +189,10 @@ class Timeline(QWidget):
         base = QColor(_couleur_piste(index))
         missing = clip.fichier not in self.d.sons
         selected = clip.id == self.sel_clip
-        fill = QColor("#5a1f2a") if missing else QColor(base)
+        fill = QColor("#6E3B49") if missing else QColor(base)
         fill.setAlpha(60 if piste.muet else 95)
         path = QPainterPath()
-        path.addRoundedRect(rect, 6, 6)
+        path.addRoundedRect(rect, 2, 2)
         qp.fillPath(path, fill)
         # forme d'onde
         peaks = self.d.peaks.get(clip.fichier)
@@ -226,7 +226,7 @@ class Timeline(QWidget):
         if clip.fondu_sortie > 0:
             qp.drawLine(QPointF(max(rect.left(), rect.right() - self.x(clip.fondu_sortie)), rect.top() + 2),
                         QPointF(rect.right(), rect.bottom() - 2))
-        qp.setPen(QPen(QColor("#ffffff") if selected else QColor(base), 2 if selected else 1))
+        qp.setPen(QPen(QColor(theme.TEXT) if selected else QColor(base), 2 if selected else 1))
         qp.drawPath(path)
         qp.setPen(QColor(theme.TEXT))
         qp.setFont(QFont(theme.BODY_FONT, 8, QFont.DemiBold))
@@ -332,7 +332,7 @@ class PisteHeader(QFrame):
     def __init__(self, dialog: "MontageDialog", piste: M.Piste | None, index: int):
         super().__init__()
         self.setFixedHeight(ROW)
-        self.setStyleSheet(f"background:{theme.CARD if index % 2 == 0 else '#130e27'}; "
+        self.setStyleSheet(f"background:{theme.CARD if index % 2 == 0 else '#0F1014'}; "
                            f"border-bottom:1px solid {theme.LINE};")
         row = QHBoxLayout(self)
         row.setContentsMargins(10, 4, 6, 4)
@@ -341,7 +341,7 @@ class PisteHeader(QFrame):
             tag = QLabel("V1")
             tag.setFixedSize(30, 22)
             tag.setAlignment(Qt.AlignCenter)
-            tag.setStyleSheet(f"color:{theme.TEXT}; background:{theme.VIOLET}; border-radius:6px; font-weight:700;")
+            tag.setStyleSheet(f"color:{theme.TEXT}; background:{theme.PRUNE}; border-radius:2px; font-weight:600;")
             row.addWidget(tag)
             row.addWidget(label("Voix", "h3"), 1)
             return
@@ -349,7 +349,7 @@ class PisteHeader(QFrame):
         tag = QLabel(f"A{index}")
         tag.setFixedSize(30, 22)
         tag.setAlignment(Qt.AlignCenter)
-        tag.setStyleSheet(f"color:{theme.BG}; background:{color}; border-radius:6px; font-weight:700;")
+        tag.setStyleSheet(f"color:{theme.BG}; background:{color}; border-radius:2px; font-weight:600;")
         row.addWidget(tag)
         name = QLineEdit(piste.nom)
         name.setToolTip("Nom de la piste")
@@ -363,7 +363,7 @@ class PisteHeader(QFrame):
         mute.setFixedSize(26, 26)
         mute.setToolTip("Rendre la piste muette")
         mute.setAccessibleName(f"Muet {piste.nom}")
-        mute.setStyleSheet(f"QPushButton{{border-radius:6px; font-weight:700; color:{theme.TEXT}; "
+        mute.setStyleSheet(f"QPushButton{{border-radius:2px; font-weight:700; color:{theme.TEXT}; "
                            f"background:{theme.RAISED}; border:1px solid {theme.LINE_STRONG}; padding:0;}} "
                            f"QPushButton:checked{{background:{theme.AMBER}; color:{theme.AMBER_INK};}}")
         mute.toggled.connect(lambda on: dialog.mute_piste(piste, on))
@@ -928,7 +928,7 @@ class MontageDialog(QDialog):
     def _play_state(self, state):
         playing = state == QMediaPlayer.PlayingState
         self.play_btn.setText("Pause" if playing else "Écouter le montage")
-        self.play_btn.setIcon(icon("pause" if playing else "play", "#ffffff", 18))
+        self.play_btn.setIcon(icon("pause" if playing else "play", theme.BG, 18))
 
     def _update_time(self):
         self.time_lbl.setText(f"{format_time(self.timeline.playhead)} / {format_time(self.timeline.duree_totale())}")

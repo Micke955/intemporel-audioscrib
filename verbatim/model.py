@@ -13,13 +13,14 @@ from pathlib import Path
 FORMAT_VERSION = 1
 PROJECT_SUFFIX = ".scrib"
 
-# Couleurs des intervenants dans l'éditeur (lisibles sur fond clair).
+# Couleurs des intervenants dans l'éditeur (lisibles sur fond sombre) : rose poudré,
+# terracotta, vert-de-gris, puis des teintes de la même famille.
 SPEAKER_COLORS = [
-    "#a78bfa", "#f5c451", "#5ee0c8", "#ff8f7a", "#7cc4ff", "#f78fd0", "#b6e36b", "#c9c2e6",
+    "#D9A7A0", "#C97A63", "#95B3A6", "#C9B37A", "#9FB0C8", "#C08A9B", "#A9BF8E", "#B5B1A8",
 ]
 # Mêmes teintes, plus foncées, pour les documents imprimés sur fond blanc.
 DOC_COLORS = [
-    "#6d4aff", "#b07d00", "#0f8f7a", "#d4452e", "#1f6fd1", "#c2187d", "#5a8f12", "#57606a",
+    "#A0605A", "#9A4A35", "#4F7A6A", "#8A7535", "#4A6070", "#6E3B49", "#5F7A45", "#6A675E",
 ]
 
 

@@ -6,6 +6,7 @@ from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QToolButton
 
 from ..model import format_time
+from . import theme
 from .widgets import Waveform, icon
 
 SKIP_SECONDS = 3.0
@@ -35,12 +36,12 @@ class PlayerBar(QFrame):
         self.back_btn = self._tool("rewind", f"Reculer de {SKIP_SECONDS:g} s (F1)", lambda: self.skip(-SKIP_SECONDS), 44)
         self.play_btn = self._tool("play", "Lecture / pause (Échap)", self.toggle, 58)
         self.play_btn.setObjectName("play")
-        self.play_btn.setIcon(icon("play", "#ffffff", 22))
+        self.play_btn.setIcon(icon("play", theme.BG, 22))
         self.fwd_btn = self._tool("forward", f"Avancer de {SKIP_SECONDS:g} s (F2)", lambda: self.skip(SKIP_SECONDS), 44)
 
         self.time_label = QLabel("00:00:00")
         self.time_label.setObjectName("mono")
-        self.time_label.setStyleSheet("color:#e6e1ff;")
+        self.time_label.setStyleSheet(f"color:{theme.TEXT};")
         self.total_label = QLabel("00:00:00")
         self.total_label.setObjectName("mono")
         self.wave = Waveform()
@@ -82,7 +83,7 @@ class PlayerBar(QFrame):
 
     def _tool(self, name, tip, slot, size):
         b = QToolButton()
-        b.setIcon(icon(name, "#e6e1ff", 20))
+        b.setIcon(icon(name, theme.TEXT, 20))
         b.setIconSize(QSize(20, 20))
         b.setToolTip(tip)
         b.setFixedSize(size, size)
@@ -148,4 +149,4 @@ class PlayerBar(QFrame):
         self.position_changed.emit(ms / 1000)
 
     def _on_state(self, state):
-        self.play_btn.setIcon(icon("pause" if state == QMediaPlayer.PlayingState else "play", "#ffffff", 22))
+        self.play_btn.setIcon(icon("pause" if state == QMediaPlayer.PlayingState else "play", theme.BG, 22))

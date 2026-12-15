@@ -87,7 +87,7 @@ def touches(text: str) -> QLabel:
     for combo in text.split(" / "):
         keys = combo.split("+") if not combo.startswith(("Clic", "Glisser")) else [combo]
         parts.append("+".join(
-            f'<span style="background:{theme.RAISED}; border:1px solid {theme.LINE}; border-radius:5px; '
+            f'<span style="background:{theme.RAISED}; border:1px solid {theme.LINE}; border-radius:2px; '
             f'padding:2px 7px; font-family:\'{theme.mono_family()}\'; color:{theme.VIOLET_SOFT};">&nbsp;{k}&nbsp;</span>'
             for k in keys))
     lab = QLabel("&nbsp;/&nbsp;".join(parts))

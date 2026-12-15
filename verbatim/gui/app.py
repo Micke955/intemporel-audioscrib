@@ -70,10 +70,10 @@ class TopBar(QFrame):
         self.setObjectName("header")
         self.setFixedHeight(64)
         logo = QPushButton()
-        logo.setIcon(icon("wave", "#ffffff", 18))
+        logo.setIcon(icon("wave", theme.ACCENT, 18))
         logo.setIconSize(QSize(18, 18))
         logo.setFixedSize(36, 36)
-        logo.setStyleSheet(f"background:{theme.VIOLET}; border:none; border-radius:10px;")
+        logo.setStyleSheet(f"background:{theme.ACCENT_BG}; border:1px solid {theme.ACCENT_LINE}; border-radius:2px;")
         logo.setCursor(Qt.PointingHandCursor)
         logo.setToolTip("Accueil")
         logo.clicked.connect(self.home)
@@ -261,7 +261,7 @@ class EditorPage(QWidget):
             eye = QPushButton()
             eye.setObjectName("tinyAction")
             eye.setCursor(Qt.PointingHandCursor)
-            eye.setIcon(icon("eye_off" if hidden else "eye", "#8f86b8" if hidden else "#e6e1ff", 18))
+            eye.setIcon(icon("eye_off" if hidden else "eye", "#5E626B" if hidden else theme.MUTED, 18))
             eye.setToolTip(f"Réafficher les répliques de {name}" if hidden else
                            f"Cacher les répliques de {name} dans l'éditeur (rien n'est supprimé)")
             eye.setAccessibleName(f"{'Réafficher' if hidden else 'Cacher'} {name}")
@@ -783,10 +783,10 @@ class MainWindow(QMainWindow):
             return theme.VIOLET_SOFT
         i = p.turn_at(t)
         if i < 0:
-            return "#3a3160"
+            return "#2E323B"
         turn = p.turns[i]
         if t > turn.end + 0.5:
-            return "#3a3160"
+            return "#2E323B"
         return p.speaker_color(turn.speaker)
 
     def _start(self, job: QThread):

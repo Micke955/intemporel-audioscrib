@@ -31,7 +31,7 @@ def _dialog_frame(dialog: QDialog, title: str, subtitle: str = "", icon_name: st
     ico.setPixmap(icon(icon_name, theme.VIOLET_SOFT, 22).pixmap(22, 22))
     ico.setFixedSize(48, 48)
     ico.setAlignment(Qt.AlignCenter)
-    ico.setStyleSheet("background:#221a45; border-radius:14px;")
+    ico.setStyleSheet("background:#131C19; border:1px solid #2F4540; border-radius:2px;")
     texts = QVBoxLayout()
     texts.setSpacing(2)
     texts.addWidget(label(title, "h2"))

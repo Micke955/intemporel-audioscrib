@@ -228,7 +228,7 @@ class CreationMusiqueDialog(QDialog):
     def _etat_lecture(self, state):
         playing = state == QMediaPlayer.PlayingState
         self.play_btn.setText("Pause" if playing else "Écouter")
-        self.play_btn.setIcon(icon("pause" if playing else "play", "#e6e1ff", 18))
+        self.play_btn.setIcon(icon("pause" if playing else "play", "#E8E6E1", 18))
 
     def _ajouter(self):
         if self.fichier:

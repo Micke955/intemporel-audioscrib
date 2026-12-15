@@ -106,11 +106,11 @@ class Douteux(QSyntaxHighlighter):
         self.card = card
         self.fmt = QTextCharFormat()
         self.fmt.setUnderlineStyle(QTextCharFormat.WaveUnderline)
-        self.fmt.setUnderlineColor(QColor("#ff9f43"))
+        self.fmt.setUnderlineColor(QColor("#D9A7A0"))
         self.fmt.setBackground(QColor(255, 159, 67, 38))
         self.faute = QTextCharFormat()
         self.faute.setUnderlineStyle(QTextCharFormat.WaveUnderline)
-        self.faute.setUnderlineColor(QColor("#ff5c7a"))
+        self.faute.setUnderlineColor(QColor("#C97A63"))
 
     def highlightBlock(self, text):
         try:
@@ -142,7 +142,7 @@ class TurnCard(QFrame):
         self.setProperty("active", False)
         turn = editor.project.turns[index]
 
-        self.avatar = Avatar("?", "#a78bfa", 38)
+        self.avatar = Avatar("?", "#D9A7A0", 38)
         self.speaker_btn = QPushButton()
         self.speaker_btn.setObjectName("flat")
         self.speaker_btn.setCursor(Qt.PointingHandCursor)

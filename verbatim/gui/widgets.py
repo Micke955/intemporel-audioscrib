@@ -43,7 +43,7 @@ FILLED = {
 }
 
 
-def icon(name: str, color: str = "#e6e1ff", size: int = 20) -> QIcon:
+def icon(name: str, color: str = "#E8E6E1", size: int = 20) -> QIcon:
     from PySide6.QtSvg import QSvgRenderer
 
     if name in FILLED:
@@ -61,13 +61,13 @@ def icon(name: str, color: str = "#e6e1ff", size: int = 20) -> QIcon:
     return QIcon(pixmap)
 
 
-def button(text: str, name: str | None = None, icon_name: str | None = None, color: str = "#e6e1ff",
+def button(text: str, name: str | None = None, icon_name: str | None = None, color: str = "#E8E6E1",
            kind: str | None = None, tip: str | None = None) -> QPushButton:
     b = QPushButton(text)
     if kind:
         b.setObjectName(kind)
     if icon_name:
-        ink = {"primary": "#ffffff", "amber": theme.AMBER_INK, "ghost": theme.VIOLET_SOFT}.get(kind or "", color)
+        ink = {"primary": theme.BG, "amber": theme.AMBER_INK, "ghost": theme.VIOLET_SOFT}.get(kind or "", color)
         b.setIcon(icon(icon_name, ink, 18))
         b.setIconSize(QSize(18, 18))
     if tip:
@@ -96,7 +96,7 @@ class Avatar(QLabel):
         size = self.width()
         self.setText(text[:2].upper())
         self.setStyleSheet(
-            f"background:{color}; color:{theme.ink_for(color)}; border-radius:{size // 2}px;"
+            f"background:{color}; color:{theme.ink_for(color)}; border-radius:2px;"
             f"font-weight:700; font-size:{max(9, size // 3)}px;"
         )
 
@@ -133,7 +133,7 @@ class DropZone(QFrame):
         ico.setPixmap(icon("upload", theme.VIOLET_SOFT, 36).pixmap(36, 36))
         ico.setFixedSize(76, 76)
         ico.setAlignment(Qt.AlignCenter)
-        ico.setStyleSheet("background:#221a45; border-radius:22px;")
+        ico.setStyleSheet("background:#131C19; border:1px solid #2F4540; border-radius:2px;")
         title = label("Glisse un enregistrement ici", "h3")
         title.setAlignment(Qt.AlignCenter)
         sub = label("mp3, wav, m4a, ogg, flac, mp4, mov… — plusieurs fichiers à la fois pour la file de nuit", "muted", True)
@@ -226,9 +226,9 @@ class ShareBar(QWidget):
         p.setRenderHint(QPainter.Antialiasing)
         p.setPen(Qt.NoPen)
         p.setBrush(QColor(theme.LINE))
-        p.drawRoundedRect(QRectF(0, 0, self.width(), 6), 3, 3)
+        p.drawRect(QRectF(0, 0, self.width(), 3))
         p.setBrush(QColor(self.color))
-        p.drawRoundedRect(QRectF(0, 0, max(6.0, self.width() * self.ratio), 6), 3, 3)
+        p.drawRect(QRectF(0, 0, max(3.0, self.width() * self.ratio), 3))
 
 
 class Waveform(QWidget):
@@ -289,21 +289,21 @@ class Waveform(QWidget):
             if x > played_x:
                 color.setAlpha(80)
             p.setBrush(color)
-            p.drawRoundedRect(QRectF(x, (h - bar_h) / 2, bar_w, bar_h), 1.5, 1.5)
+            p.drawRect(QRectF(x, (h - bar_h) / 2, bar_w, bar_h))
         if self.duration:
             for a, b in self.zones:  # passages atténués à la main
                 x0, x1 = a / self.duration * w, b / self.duration * w
                 zone = QColor(theme.AMBER)
                 zone.setAlpha(70)
                 p.setBrush(zone)
-                p.drawRoundedRect(QRectF(x0, 0, max(3.0, x1 - x0), h), 2, 2)
+                p.drawRect(QRectF(x0, 0, max(3.0, x1 - x0), h))
             if self._drag:
                 a, b = sorted(self._drag)
                 sel = QColor(theme.VIOLET_SOFT)
                 sel.setAlpha(60)
                 p.setBrush(sel)
                 p.drawRect(QRectF(a / self.duration * w, 0, max(2.0, (b - a) / self.duration * w), h))
-            p.setBrush(QColor("#ffffff"))
+            p.setBrush(QColor(theme.TEXT))
             p.drawRoundedRect(QRectF(played_x - 1, 2, 2, h - 4), 1, 1)
 
     def mousePressEvent(self, event):
