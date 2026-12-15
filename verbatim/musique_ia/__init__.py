@@ -194,7 +194,7 @@ def installer(progress, cancel=None) -> None:
 
 
 def creer(description: str, duree: float, sortie: str | Path, progress=None, cancel=None, graine: int = -1,
-          bpm: int | None = None) -> dict:
+          bpm: int | None = None, complet: bool = False) -> dict:
     """Compose une musique instrumentale de `duree` secondes (10 à 600) dans `sortie` (WAV)."""
     from ..engine import log
 
@@ -206,6 +206,8 @@ def creer(description: str, duree: float, sortie: str | Path, progress=None, can
     params = {"caption": description, "duree": max(10.0, min(600.0, float(duree))), "graine": int(graine)}
     if bpm:
         params["bpm"] = int(bpm)
+    if complet:
+        params["complet"] = True
     journal: list[str] = []
     fin = _suivre(_popen([python_env(), worker_path(), "generer", "--ckpt", ckpt_dir(),
                           "--params", json.dumps(params, ensure_ascii=False), "--sortie", sortie], ace_dir()),

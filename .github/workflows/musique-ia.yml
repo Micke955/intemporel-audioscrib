@@ -11,7 +11,7 @@ permissions:
 jobs:
   musique:
     runs-on: windows-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,6 +22,7 @@ jobs:
       - name: Installation complète et essais (processeur seul, pas de carte graphique ici)
         env:
           VERBATIM_DATA: ${{ runner.temp }}\donnees
+          MUSIQUE_COMPLET: "1"
         run: python ci/essai_musique.py ci/out/musique
       - name: Journal
         if: always()

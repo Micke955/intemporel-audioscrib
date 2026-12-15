@@ -39,14 +39,19 @@ for p in MI.dossier().rglob("*"):
         pass
 rapport["taille_go"] = round(taille / 1e9, 2)
 
-essais = [("piano", MI.STYLES["Piano doux et nostalgique"], 30), ("accordeon", MI.STYLES["Accordéon, bal d'autrefois"], 30),
-          ("guitare", MI.STYLES["Guitare acoustique chaleureuse"], 30)]
+import os  # noqa: E402
+
+COMPLET = os.environ.get("MUSIQUE_COMPLET") == "1"
+essais = [("piano", MI.STYLES["Piano doux et nostalgique"], 45), ("accordeon", MI.STYLES["Accordéon, bal d'autrefois"], 45),
+          ("guitare", MI.STYLES["Guitare acoustique chaleureuse"], 45)]
+rapport["complet"] = COMPLET
 rapport["essais"] = []
 if rapport.get("installe"):
     for nom, desc, duree in essais:
         t1 = time.time()
         try:
-            fin = MI.creer(desc, duree, out / f"{nom}.wav", progress, graine=42)
+            fin = MI.creer(desc, duree, out / f"{'ace-xl' if COMPLET else 'ace'}-{nom}.wav", progress, graine=42,
+                           complet=COMPLET)
             rapport["essais"].append({"nom": nom, "ok": True, "duree_demandee": duree,
                                       "temps_total_s": round(time.time() - t1), **fin})
         except Exception as exc:

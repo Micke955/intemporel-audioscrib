@@ -51,8 +51,11 @@ def generer(ckpt: Path, params: dict, sortie: Path) -> None:
 
     import acestep.model_downloader as md
 
-    # le modèle de langage (paroles) n'est pas utile pour une musique instrumentale
-    md.MAIN_MODEL_COMPONENTS[:] = [c for c in md.MAIN_MODEL_COMPONENTS if c in COMPOSANTS]
+    complet = bool(params.get("complet"))      # grand modèle XL + « compositeur » (modèle de langage)
+    dit_nom = params.get("dit") or ("acestep-v15-xl-turbo" if complet else "acestep-v15-turbo")
+    if not complet:
+        # le modèle de langage n'est pas utile en mode léger
+        md.MAIN_MODEL_COMPONENTS[:] = [c for c in md.MAIN_MODEL_COMPONENTS if c in COMPOSANTS]
     from acestep.handler import AceStepHandler
     from acestep.inference import GenerationConfig, GenerationParams, generate_music
     from acestep.llm_inference import LLMHandler
@@ -63,11 +66,18 @@ def generer(ckpt: Path, params: dict, sortie: Path) -> None:
     dire(etape=f"Chargement du modèle ({nom})…", v=-1, carte=nom, memoire=round(memoire, 1))
     t0 = time.time()
     dit = AceStepHandler()
-    msg, ok = dit.initialize_service(project_root=str(ckpt.parent), config_path="acestep-v15-turbo",
+    msg, ok = dit.initialize_service(project_root=str(ckpt.parent), config_path=dit_nom,
                                      device="cuda" if cuda else "cpu",
                                      offload_to_cpu=bool(cuda and memoire < 10))
     if not ok:
         raise RuntimeError(msg)
+    llm = LLMHandler()
+    if complet:
+        dire(etape="Chargement du compositeur…", v=-1)
+        msg, ok = llm.initialize(checkpoint_dir=str(ckpt), lm_model_path=params.get("lm") or "acestep-5Hz-lm-1.7B",
+                                 backend="pt", device="cuda" if cuda else "cpu", offload_to_cpu=bool(cuda and memoire < 16))
+        if not ok:
+            raise RuntimeError(msg)
     dire(etape="Modèle chargé", v=0.05, chargement=round(time.time() - t0, 1))
 
     def progression(v, desc=None, **_):
@@ -77,7 +87,7 @@ def generer(ckpt: Path, params: dict, sortie: Path) -> None:
             pass
 
     gp = GenerationParams(caption=params["caption"][:500], instrumental=True, lyrics="[Instrumental]",
-                          duration=float(params.get("duree", 60)), thinking=False,
+                          duration=float(params.get("duree", 60)), thinking=complet,
                           seed=int(params.get("graine", -1)), inference_steps=int(params.get("etapes", 8)))
     if params.get("bpm"):
         gp.bpm = int(params["bpm"])
@@ -87,7 +97,7 @@ def generer(ckpt: Path, params: dict, sortie: Path) -> None:
     tmp = sortie.parent / (sortie.stem + "-tmp")
     tmp.mkdir(parents=True, exist_ok=True)
     t1 = time.time()
-    res = generate_music(dit, LLMHandler(), gp, config, save_dir=str(tmp), progress=progression)
+    res = generate_music(dit, llm, gp, config, save_dir=str(tmp), progress=progression)
     if not res.success or not res.audios:
         raise RuntimeError(res.error or "aucune musique produite")
     src = Path(res.audios[0]["path"])
