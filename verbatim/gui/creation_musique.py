@@ -85,7 +85,7 @@ class CreationMusiqueDialog(QDialog):
              if gpu else
              "Pas de carte graphique NVIDIA détectée : le logiciel installera Stable Audio 3 Small-Music, plus léger, "
              "qui tourne sur le processeur (environ une minute par musique).")
-            + f"\n\nEnviron {MI.TAILLE_GO[m]} Go à télécharger (Python, PyTorch, modèle). Compte 15 à 45 minutes "
+            + f"\n\nEnviron {MI.TAILLE_GO[m]} Go sur le disque (Python, PyTorch, modèle). Compte 15 à 45 minutes "
             "selon ta connexion. Ensuite, tout fonctionne hors ligne.\n\n" + MI.LICENCE, "muted", True))
         c.addWidget(carte)
         cle_box = QFrame()

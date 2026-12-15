@@ -29,7 +29,7 @@ LICENCE = ("Stability AI Community License : les musiques créées t'appartienne
            "Modèle entraîné sur des données sous licence. Powered by Stability AI.")
 PAGES_LICENCE = {"medium": "https://huggingface.co/stabilityai/stable-audio-3-medium",
                  "small-music": "https://huggingface.co/stabilityai/stable-audio-3-small-music"}
-TAILLE_GO = {"medium": 9, "small-music": 5}
+TAILLE_GO = {"medium": 16, "small-music": 5}
 
 STYLES = {
     "Piano doux et nostalgique": "soft nostalgic solo piano, slow tempo, gentle, warm, emotional, calm background music",
