@@ -373,14 +373,37 @@ def creer(description: str, duree: float, sortie: str | Path, progress=None, can
     params = {"prompt": description, "duree": float(duree), "graine": int(graine), "negatif": NEGATIF}
     journal: list[str] = []
     m = modele()
-    fin = _suivre(_popen([python_env(), worker_path(), "generer", "--modele", m,
-                          "--params", json.dumps(params, ensure_ascii=False), "--sortie", sortie], sa3_dir(),
-                         hors_ligne=True), progress, cancel, "", journal)
+    # 1) carte graphique (précision choisie selon la carte), 2) carte en float32, 3) processeur.
+    # Une erreur CUDA abîme le programme qui l'a eue : chaque essai est un nouveau programme.
+    essais = [{}, {"precision": "float32"}, {"appareil": "cpu"}]
+    fin: dict = {}
+    for n, extra in enumerate(essais):
+        if n and not _erreur_carte(fin):
+            break
+        if n:
+            log(f"Musique IA : la carte graphique a échoué ({fin.get('erreur')}), nouvel essai : {extra}")
+            if progress:
+                progress("La carte graphique a refusé ce calcul : nouvel essai " +
+                         ("sur le processeur (plus lent)…" if extra.get("appareil") == "cpu" else "en précision normale…"), -1)
+        sortie.unlink(missing_ok=True)
+        p = dict(params, **extra)
+        fin = _suivre(_popen([python_env(), worker_path(), "generer", "--modele", m,
+                              "--params", json.dumps(p, ensure_ascii=False), "--sortie", sortie], sa3_dir(),
+                             hors_ligne=True), progress, cancel, "", journal)
+        if "erreur" not in fin and sortie.exists():
+            break
     if "erreur" in fin or not sortie.exists():
         log("Musique IA : échec de la création :\n" + "\n".join(journal[-80:]))
         raise RuntimeError(fin.get("erreur") or "La musique n'a pas pu être créée (voir le journal de diagnostic).")
     log(f"Musique IA : {sortie.name} créée en {fin.get('duree_calcul')} s ({m}, {fin.get('carte')})")
     return fin
+
+
+def _erreur_carte(fin: dict) -> bool:
+    texte = str(fin.get("erreur", "")) + " " + str(fin.get("code", ""))
+    return any(k in texte for k in ("CUDA", "cuda", "cuDNN", "cublas", "CUBLAS", "illegal", "out of memory",
+                                    "no kernel image", "device-side")) or (fin.get("code") not in (0, None)
+                                                                           and "erreur" not in fin)
 
 
 def duree_max() -> float:

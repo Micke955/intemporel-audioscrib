@@ -179,3 +179,12 @@ def test_effacer_ne_traverse_pas_les_liens(tmp_path):
     _effacer(d)
     assert not d.exists()
     assert (cible / "python.exe").exists()   # on retire le lien, jamais ce vers quoi il pointe
+
+
+def test_musique_erreur_carte_graphique_reconnue():
+    from verbatim.musique_ia import _erreur_carte
+
+    assert _erreur_carte({"erreur": "RuntimeError: CUDA error: an illegal instruction was encountered", "code": 1})
+    assert _erreur_carte({"code": 3221225477})                    # plantage sans message
+    assert not _erreur_carte({"erreur": "Accès refusé par Hugging Face", "code": 1})
+    assert not _erreur_carte({"fini": "x.wav", "code": 0})
