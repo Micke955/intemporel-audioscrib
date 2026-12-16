@@ -162,3 +162,20 @@ def test_subwords_are_glued():
     assert all("'étais" not in t.text or "j'étais" in t.text for t in turns)
     assert all(t.words_match_text() for t in turns)
     assert len(merge_subwords(raw)) == 8
+
+
+def test_effacer_ne_traverse_pas_les_liens(tmp_path):
+    import os
+
+    from verbatim.musique_ia import _effacer
+
+    cible = tmp_path / "vrai"
+    cible.mkdir()
+    (cible / "python.exe").write_text("x")
+    d = tmp_path / "python"
+    d.mkdir()
+    (d / "autre.txt").write_text("y")
+    os.symlink(cible, d / "cpython-3.11", target_is_directory=True)
+    _effacer(d)
+    assert not d.exists()
+    assert (cible / "python.exe").exists()   # on retire le lien, jamais ce vers quoi il pointe

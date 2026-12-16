@@ -151,7 +151,7 @@ def _env(hors_ligne: bool = False) -> dict:
     env = dict(os.environ)
     d = dossier()
     env.update({
-        "UV_PYTHON_INSTALL_DIR": str(d / "python"),
+        "UV_PYTHON_INSTALL_DIR": str(d / "uv-pythons"),   # dossier neuf : l'ancien « python » peut contenir des jonctions bloquées
         "UV_CACHE_DIR": str(d / "cache-uv"),
         "UV_LINK_MODE": "copy",
         "UV_PYTHON_PREFERENCE": "only-system",
@@ -228,6 +228,38 @@ def _est_lien(p: Path) -> bool:
         return True
 
 
+def _effacer(chemin: Path) -> None:
+    """Supprime un dossier qui peut contenir des jonctions Windows : chaque jonction est retirée
+    elle-même (os.rmdir), sans jamais entrer dedans — y entrer déclenche l'erreur 448."""
+    if not chemin.exists() and not _est_lien(chemin):
+        return
+    if _est_lien(chemin):
+        try:
+            os.rmdir(chemin)
+        except OSError:
+            try:
+                os.unlink(chemin)
+            except OSError:
+                pass
+        return
+    if chemin.is_dir():
+        try:
+            enfants = list(chemin.iterdir())
+        except OSError:
+            enfants = []
+        for e in enfants:
+            _effacer(e)
+        try:
+            os.rmdir(chemin)
+        except OSError:
+            shutil.rmtree(chemin, ignore_errors=True)
+    else:
+        try:
+            chemin.unlink()
+        except OSError:
+            pass
+
+
 def _python_autonome(uv: Path, progress, cancel, journal: list[str]) -> Path:
     """Un Python 3.11 complet dans un dossier ordinaire (sans jonction) : uv le télécharge,
     puis on le range dans « musique/py ». Évite l'erreur Windows 448 (« point de montage
@@ -240,8 +272,7 @@ def _python_autonome(uv: Path, progress, cancel, journal: list[str]) -> Path:
     if exe.exists():
         return exe
     tmp = d / "python-telechargement"
-    shutil.rmtree(tmp, ignore_errors=True)
-    shutil.rmtree(d / "python", ignore_errors=True)   # ancien dossier géré par uv (jonctions)
+    _effacer(tmp)
     proc = _popen([uv, "python", "install", "3.11", "--install-dir", tmp], d)
     _suivre(proc, progress, cancel, "Téléchargement de Python", journal)
     # uv peut échouer APRÈS avoir tout extrait (au moment de créer la jonction « 3.11 ») :
@@ -250,10 +281,10 @@ def _python_autonome(uv: Path, progress, cancel, journal: list[str]) -> Path:
     for dossier_py in reversed(trouves):
         candidat = dossier_py / ("python.exe" if sys.platform == "win32" else "bin/python3")
         if candidat.exists():
-            shutil.rmtree(cible, ignore_errors=True)
+            _effacer(cible)
             shutil.move(str(dossier_py), str(cible))
             break
-    shutil.rmtree(tmp, ignore_errors=True)
+    _effacer(tmp)
     if not exe.exists():
         log("Musique IA : Python introuvable après téléchargement :\n" + "\n".join(journal[-40:]))
         raise RuntimeError("Le téléchargement de Python pour le moteur de musique a échoué (voir le journal).")
@@ -276,8 +307,8 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
     if not cle():
         raise RuntimeError("Il faut d'abord indiquer ta clé d'accès Hugging Face.")
     d = dossier()
-    for ancien in ("ace", "checkpoints", "cache-hf"):  # ancien moteur (ACE-Step) : on libère la place
-        shutil.rmtree(d / ancien, ignore_errors=True)
+    for ancien in ("ace", "checkpoints", "cache-hf", "python", "python-telechargement"):
+        _effacer(d / ancien)   # ancien moteur, essais précédents (jonctions comprises)
     for ancien in (".complet", ".env-ok"):
         (d / ancien).unlink(missing_ok=True)
     journal: list[str] = []
@@ -298,7 +329,7 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
     if not python_env().exists() or not etat().get("env"):
         progress("Installation de Python (une seule fois)…", -1)
         py = _python_autonome(uv, progress, cancel, journal)
-        shutil.rmtree(sa3_dir() / ".venv", ignore_errors=True)   # un essai précédent inachevé
+        _effacer(sa3_dir() / ".venv")   # un essai précédent inachevé
         progress("Installation de PyTorch et de Stable Audio 3 (plusieurs Go, une seule fois)…", -1)
         _suivre(_popen([uv, "sync", "--frozen", "--no-dev", "--python", py], sa3_dir()), progress, cancel,
                 "Installation du moteur de musique", journal)
@@ -358,6 +389,6 @@ def duree_max() -> float:
 
 def supprimer() -> None:
     cle_actuelle = cle()
-    shutil.rmtree(dossier(), ignore_errors=True)
+    _effacer(dossier())
     if cle_actuelle:   # on garde la clé : pas besoin de la redemander
         enregistrer_cle(cle_actuelle)
