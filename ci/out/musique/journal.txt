@@ -1,0 +1,3 @@
+2026-12-16 17:53:19  Musique IA : Stable Audio 3 (medium) installé, calcul sur processeur
+2026-12-16 17:59:42  Musique IA : app-medium-piano.wav créée en 295.7 s (medium, processeur)
+2026-12-16 18:05:25  Musique IA : app-medium-cordes.wav créée en 274.1 s (medium, processeur)

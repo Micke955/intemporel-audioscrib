@@ -1,0 +1,57 @@
+{
+ "uv": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Scripts\\uv.EXE",
+ "modele": "medium",
+ "cle": true,
+ "installation_s": 125,
+ "installe": true,
+ "etat": {
+  "env": true,
+  "torch_cuda": true,
+  "telecharge": "medium",
+  "carte": "processeur",
+  "cuda": false,
+  "modele": "medium",
+  "complet": true,
+  "commit": "4007b6f2987bcb760626c2b4ae3e3541753984e9"
+ },
+ "taille_go": 26.22,
+ "detail_go": {
+  "huggingface/hub/models--stabilityai--stable-audio-3-medium": 20.89,
+  "sa3/.venv/Lib": 5.17,
+  "sa3/optimized/tensorRT": 0.08,
+  "py": 0.07,
+  "sa3/optimized/tflite": 0.0,
+  "sa3/.venv/Scripts": 0.0,
+  "sa3/uv.lock": 0.0,
+  "sa3/optimized/mlx": 0.0,
+  "sa3/stable_audio_3/models": 0.0,
+  "sa3/docs/guides": 0.0,
+  "sa3/stable_audio_3/interface": 0.0,
+  "sa3/stable_audio_3/training": 0.0,
+  "sa3/stable-audio-3.png": 0.0,
+  "sa3/stable_audio_3/inference": 0.0,
+  "sa3/tests/test_mlx_lora.py": 0.0
+ },
+ "essais": [
+  {
+   "nom": "piano",
+   "ok": true,
+   "temps_total_s": 371,
+   "fini": "D:\\a\\intemporel-audioscrib\\intemporel-audioscrib\\ci\\out\\musique\\app-medium-piano.wav",
+   "duree_calcul": 295.7,
+   "carte": "processeur",
+   "modele": "medium",
+   "code": 0
+  },
+  {
+   "nom": "cordes",
+   "ok": true,
+   "temps_total_s": 343,
+   "fini": "D:\\a\\intemporel-audioscrib\\intemporel-audioscrib\\ci\\out\\musique\\app-medium-cordes.wav",
+   "duree_calcul": 274.1,
+   "carte": "processeur",
+   "modele": "medium",
+   "code": 0
+  }
+ ]
+}
