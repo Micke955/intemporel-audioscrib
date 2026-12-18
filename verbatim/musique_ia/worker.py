@@ -67,14 +67,13 @@ def generer(modele: str, params: dict, sortie: Path) -> None:
     from stable_audio_3 import StableAudioModel
 
     cuda = torch.cuda.is_available() and params.get("appareil", "auto") != "cpu"
+    if cuda and torch.cuda.get_device_capability(0)[0] < 7:
+        cuda = False   # carte d'avant 2018 : jamais de calcul de musique dessus (risque de figer l'ordinateur)
     nom = torch.cuda.get_device_name(0) if cuda else "processeur"
-    demi = False
+    demi = cuda
     if cuda:
-        # Les cartes NVIDIA d'avant 2018 (GTX 10xx et plus anciennes, capacité < 7.0) ne
-        # calculent pas correctement en demi-précision : on reste en float32.
         majeur, mineur = torch.cuda.get_device_capability(0)
-        demi = majeur >= 7 and params.get("precision") != "float32"
-        nom += f" (capacité {majeur}.{mineur}, {'float16' if demi else 'float32'})"
+        nom += f" (capacité {majeur}.{mineur}, float16)"
     dire(etape=f"Chargement du modèle ({nom})…", v=-1)
     t0 = time.time()
     model = StableAudioModel.from_pretrained(modele, device="cuda" if cuda else "cpu", model_half=demi)

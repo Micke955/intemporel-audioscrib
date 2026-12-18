@@ -188,3 +188,23 @@ def test_musique_erreur_carte_graphique_reconnue():
     assert _erreur_carte({"code": 3221225477})                    # plantage sans message
     assert not _erreur_carte({"erreur": "Accès refusé par Hugging Face", "code": 1})
     assert not _erreur_carte({"fini": "x.wav", "code": 0})
+
+
+def test_musique_carte_ancienne_jamais_utilisee(monkeypatch):
+    import verbatim.musique_ia as mi
+    import verbatim.engine as eng
+
+    monkeypatch.setattr(eng, "_cuda_available", lambda: True)
+    monkeypatch.setattr(mi, "capacite_gpu", lambda: 5.0)      # GTX 960M
+    assert mi._gpu() is False and mi.modele_conseille() == "small-music"
+    monkeypatch.setattr(mi, "capacite_gpu", lambda: None)     # inconnue : processeur
+    assert mi._gpu() is False
+    monkeypatch.setattr(mi, "capacite_gpu", lambda: 8.6)
+    assert mi._gpu() is True
+
+
+def test_musique_installation_hors_dossier_interdite():
+    import verbatim.musique_ia as mi
+
+    env = mi._env(hors_ligne=True)
+    assert env["UV_PYTHON_INSTALL_BIN"] == "0" and env["UV_PYTHON_INSTALL_REGISTRY"] == "0"

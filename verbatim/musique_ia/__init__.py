@@ -81,13 +81,36 @@ def _set_etat(**k) -> None:
     _etat_path().write_text(json.dumps(e, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+CAPACITE_MIN = 7.0   # cartes NVIDIA de 2018 et après (RTX) ; les plus anciennes calculent sur le processeur
+
+
+def capacite_gpu() -> float | None:
+    """Capacité de calcul de la carte NVIDIA (ex. 5.0 pour une GTX 960M), ou None si inconnue."""
+    exe = shutil.which("nvidia-smi")
+    if not exe:
+        return None
+    try:
+        flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+        r = subprocess.run([exe, "--query-gpu=compute_cap", "--format=csv,noheader"], capture_output=True,
+                           text=True, timeout=15, creationflags=flags)
+        valeurs = [float(v) for v in r.stdout.split() if v.replace(".", "", 1).isdigit()]
+        return min(valeurs) if valeurs else None
+    except Exception:
+        return None
+
+
 def _gpu() -> bool:
+    """Carte graphique utilisée pour la musique seulement si elle est récente : un calcul très long
+    sur une carte ancienne peut figer tout l'ordinateur. Dans le doute, le processeur."""
     try:
         from ..engine import _cuda_available
 
-        return bool(_cuda_available())
+        if not _cuda_available():
+            return False
     except Exception:
         return False
+    cap = capacite_gpu()
+    return cap is not None and cap >= CAPACITE_MIN
 
 
 def modele_conseille() -> str:
@@ -156,6 +179,8 @@ def _env(hors_ligne: bool = False) -> dict:
         "UV_LINK_MODE": "copy",
         "UV_PYTHON_PREFERENCE": "only-system",
         "UV_PYTHON_DOWNLOADS": "manual",
+        "UV_PYTHON_INSTALL_BIN": "0",        # rien dans ~/.local/bin
+        "UV_PYTHON_INSTALL_REGISTRY": "0",   # rien dans le registre Windows
         "HF_HOME": str(d / "huggingface"),
         "HF_HUB_DISABLE_TELEMETRY": "1",
         "HF_HUB_DISABLE_PROGRESS_BARS": "1",
@@ -307,6 +332,11 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
     if not cle():
         raise RuntimeError("Il faut d'abord indiquer ta clé d'accès Hugging Face.")
     d = dossier()
+    libre_go = shutil.disk_usage(d).free / 1e9
+    besoin_go = TAILLE_GO.get(m, 16) + 8   # modèle + PyTorch + marge
+    if libre_go < besoin_go:
+        raise RuntimeError(f"Pas assez de place sur le disque : il faut environ {besoin_go} Go libres, "
+                           f"il en reste {libre_go:.0f}.")
     for ancien in ("ace", "checkpoints", "cache-hf", "python", "python-telechargement"):
         _effacer(d / ancien)   # ancien moteur, essais précédents (jonctions comprises)
     for ancien in (".complet", ".env-ok"):
@@ -337,7 +367,7 @@ def installer(progress, cancel=None, modele_choisi: str | None = None) -> None:
             log("Musique IA : échec de uv sync :\n" + "\n".join(journal[-60:]))
             raise RuntimeError("L'installation du moteur de musique a échoué (voir le journal de diagnostic).")
         _set_etat(env=True, torch_cuda=False)
-    if m == "medium" and sys.platform == "win32" and not etat().get("torch_cuda"):
+    if m == "medium" and sys.platform == "win32" and _gpu() and not etat().get("torch_cuda"):
         progress("Installation de PyTorch pour la carte graphique NVIDIA (environ 2,5 Go)…", -1)
         fin = _suivre(_popen([uv, "pip", "install", "--python", python_env(), "--index-url", TORCH_CUDA_INDEX,
                               "--reinstall-package", "torch", "--reinstall-package", "torchaudio", *TORCH_VERSIONS],
@@ -373,9 +403,9 @@ def creer(description: str, duree: float, sortie: str | Path, progress=None, can
     params = {"prompt": description, "duree": float(duree), "graine": int(graine), "negatif": NEGATIF}
     journal: list[str] = []
     m = modele()
-    # 1) carte graphique (précision choisie selon la carte), 2) carte en float32, 3) processeur.
-    # Une erreur CUDA abîme le programme qui l'a eue : chaque essai est un nouveau programme.
-    essais = [{}, {"precision": "float32"}, {"appareil": "cpu"}]
+    # Carte graphique seulement si elle est récente (sinon processeur d'emblée), puis processeur si
+    # elle refuse. Une erreur CUDA abîme le programme qui l'a eue : chaque essai est un nouveau programme.
+    essais = [{}, {"appareil": "cpu"}] if _gpu() else [{"appareil": "cpu"}]
     fin: dict = {}
     for n, extra in enumerate(essais):
         if n and not _erreur_carte(fin):
