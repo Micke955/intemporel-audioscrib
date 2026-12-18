@@ -1,0 +1,129 @@
+{
+ "resultats": [
+  {
+   "der": 0.1493,
+   "trouves": 1,
+   "attendus": 1,
+   "modele": "wespeaker-resnet34",
+   "cas": "1-voix",
+   "mode": "auto",
+   "secondes": 10.5
+  },
+  {
+   "der": 0.194,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "2-voix-differentes",
+   "mode": "auto",
+   "secondes": 14.1
+  },
+  {
+   "der": 0.194,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "2-voix-differentes",
+   "mode": "impose",
+   "secondes": 14.1
+  },
+  {
+   "der": 0.1735,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "2-voix-proches",
+   "mode": "auto",
+   "secondes": 13.8
+  },
+  {
+   "der": 0.1735,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "2-voix-proches",
+   "mode": "impose",
+   "secondes": 14.3
+  },
+  {
+   "der": 0.1621,
+   "trouves": 3,
+   "attendus": 3,
+   "modele": "wespeaker-resnet34",
+   "cas": "3-voix",
+   "mode": "auto",
+   "secondes": 18.3
+  },
+  {
+   "der": 0.1606,
+   "trouves": 3,
+   "attendus": 3,
+   "modele": "wespeaker-resnet34",
+   "cas": "3-voix",
+   "mode": "impose",
+   "secondes": 18.4
+  },
+  {
+   "der": 0.1867,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "chevauchements",
+   "mode": "auto",
+   "secondes": 14.3
+  },
+  {
+   "der": 0.1867,
+   "trouves": 2,
+   "attendus": 2,
+   "modele": "wespeaker-resnet34",
+   "cas": "chevauchements",
+   "mode": "impose",
+   "secondes": 13.9
+  },
+  {
+   "der": 0.1641,
+   "trouves": 4,
+   "attendus": 4,
+   "modele": "wespeaker-resnet34",
+   "cas": "ami-ES2004a",
+   "mode": "auto",
+   "secondes": 112.9
+  },
+  {
+   "der": 0.1638,
+   "trouves": 4,
+   "attendus": 4,
+   "modele": "wespeaker-resnet34",
+   "cas": "ami-ES2004a",
+   "mode": "impose",
+   "secondes": 110.7
+  },
+  {
+   "der": 0.1848,
+   "trouves": 3,
+   "attendus": 4,
+   "modele": "wespeaker-resnet34",
+   "cas": "ami-IS1009a",
+   "mode": "auto",
+   "secondes": 130.1
+  },
+  {
+   "der": 0.1817,
+   "trouves": 4,
+   "attendus": 4,
+   "modele": "wespeaker-resnet34",
+   "cas": "ami-IS1009a",
+   "mode": "impose",
+   "secondes": 129.0
+  }
+ ],
+ "resume": {
+  "wespeaker-resnet34": {
+   "der_moyen_auto": 0.1735,
+   "der_moyen_impose": 0.1767,
+   "nombre_juste_auto": "6/7",
+   "secondes": 614.4
+  }
+ }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "speaker": "A",
+  "start": 0.8,
+  "end": 5.975,
+  "text": "Hello and thank you for taking the time to meet with me today."
+ },
+ {
+  "speaker": "B",
+  "start": 6.675,
+  "end": 12.73,
+  "text": "You are welcome. I am happy to talk about the community garden project."
+ },
+ {
+  "speaker": "A",
+  "start": 13.43,
+  "end": 16.295,
+  "text": "Could you tell me how the project started?"
+ },
+ {
+  "speaker": "B",
+  "start": 16.995,
+  "end": 22.708,
+  "text": "It started three years ago, when a few neighbours wanted to grow vegetables together on an empty lot behind the school."
+ },
+ {
+  "speaker": "A",
+  "start": 23.408,
+  "end": 25.518,
+  "text": "What was the most difficult part at the beginning?"
+ },
+ {
+  "speaker": "B",
+  "start": 26.218,
+  "end": 35.913,
+  "text": "Finding water was the hardest part. We had to convince the city to install a tap, and that took almost a year."
+ },
+ {
+  "speaker": "A",
+  "start": 36.613,
+  "end": 39.558,
+  "text": "And today, how many families take part?"
+ },
+ {
+  "speaker": "B",
+  "start": 40.258,
+  "end": 48.748,
+  "text": "About forty families come every week, and the children from the school help us during the spring."
+ },
+ {
+  "speaker": "A",
+  "start": 49.448,
+  "end": 53.643,
+  "text": "That is wonderful. Thank you very much."
+ },
+ {
+  "speaker": "B",
+  "start": 54.343,
+  "end": 56.988,
+  "text": "Thank you, it was a pleasure."
+ }
+]

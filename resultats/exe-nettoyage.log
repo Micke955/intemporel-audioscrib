@@ -1,0 +1,35 @@
+[ 89.3 %] Nettoyage (DeepFilterNet3)� 1:00 / 1:07
+[100.0 %] Nettoyage (DeepFilterNet3)� 1:07 / 1:07
+{
+ "sortie": "ci\\out\\exe-nettoye.wav",
+ "moteur": "deepfilternet3",
+ "duree": 67.19,
+ "secondes": 4.66,
+ "retard_ms": 0.0,
+ "note": "",
+ "reglages": {
+  "mode": "auto",
+  "preset": "equilibre",
+  "intensite": 55,
+  "fond": true,
+  "ponctuels": [
+   "clavier",
+   "musique"
+  ],
+  "preserver_voix": true,
+  "normaliser": true,
+  "moteur": "auto"
+ },
+ "automatique": "Rapport parole / bruit : 14 dB ? pr�r�glage �quilibr�. Bruits reconnus : musique de fond (3 s), clavier et souris (1 s), toux (0 s), respirations fortes (0 s).",
+ "analyse": {
+  "vad": "silero",
+  "bruits": "ced"
+ },
+ "detections": {
+  "toux": 0.5,
+  "respiration": 0.5,
+  "clavier": 1.0,
+  "musique": 3.0
+ },
+ "snr_db": 13.6
+}

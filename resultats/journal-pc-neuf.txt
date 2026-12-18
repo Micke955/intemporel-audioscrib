@@ -1,0 +1,5 @@
+2026-12-18 17:21:29  Début : ci/out/dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 17:21:41  Séparation de base : 2 voix sur 15 passages
+2026-12-18 17:21:42  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 17:21:48  Modèle small chargé sur cpu (int8)
+2026-12-18 17:21:55  Terminé : 10 répliques, 2 intervenant(s), 0:26

@@ -1,0 +1,322 @@
+[
+ {
+  "essai": "polices chargées",
+  "ok": true,
+  "detail": "titres : Newsreader, chiffres : IBM Plex Mono"
+ },
+ {
+  "essai": "fiche de la personne",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "ouverture du projet",
+  "ok": true,
+  "detail": "10 cartes"
+ },
+ {
+  "essai": "séance rangée chez la personne",
+  "ok": true,
+  "detail": "Jeanne Martin   ·   00:00:57   ·   enregistré"
+ },
+ {
+  "essai": "cacher puis réafficher un intervenant",
+  "ok": true,
+  "detail": "bouton=True caché=True réaffiché=True"
+ },
+ {
+  "essai": "montage : couper un intervenant + musique en boucle + export WAV",
+  "ok": true,
+  "detail": "35.8 s (entretien 57.7 s, attendu 35.8 s)"
+ },
+ {
+  "essai": "montage : export MP3",
+  "ok": true,
+  "detail": "861457 octets"
+ },
+ {
+  "essai": "création de musique : fenêtre (installation proposée)",
+  "ok": true,
+  "detail": "soft nostalgic solo piano, slow tempo, g"
+ },
+ {
+  "essai": "montage : l'original est intact",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "lecture depuis une réplique",
+  "ok": true,
+  "detail": "position 8.17 s, réplique à 6.70 s (pas de carte son sur la machine de test)"
+ },
+ {
+  "essai": "réplique en cours surlignée",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "forme d'onde",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "thème et citation sur un passage",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "filtre par thème",
+  "ok": true,
+  "detail": "2 passages affichés, 2 attendus"
+ },
+ {
+  "essai": "tout afficher",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "renommer un intervenant",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "couper une réplique",
+  "ok": true,
+  "detail": "10 -> 11"
+ },
+ {
+  "essai": "fusionner deux répliques",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "corriger le texte",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "rechercher et remplacer",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "changer l'intervenant d'une réplique",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "déplacer du texte vers la réplique voisine (Alt+↓ / Alt+↑)",
+  "ok": true,
+  "detail": "[vérifié]"
+ },
+ {
+  "essai": "mot à vérifier : F3 le trouve et le sélectionne",
+  "ok": true,
+  "detail": "1 mot, sélection « thank »"
+ },
+ {
+  "essai": "mot à vérifier : F4 le valide",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "mot corrigé : vérifié, mots toujours alignés",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "[inaudible] inséré à l'heure de lecture et retrouvé (Maj+F3)",
+  "ok": true,
+  "detail": "« [inaudible 00:00:05] »"
+ },
+ {
+  "essai": "ralenti × 0,75 et retour",
+  "ok": true,
+  "detail": "compensation de la hauteur de voix : True"
+ },
+ {
+  "essai": "orthographe française : faute repérée et suggestion",
+  "ok": true,
+  "detail": "fautes ['famile'], suggestions ['famille', 'facile', 'famine']"
+ },
+ {
+  "essai": "raccourci personnalisé et pédale « maintenir pour écouter »",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "annuler / rétablir une coupe (Ctrl+Z / Ctrl+Y)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "annuler une frappe",
+  "ok": true,
+  "detail": "vérifié] [inaudible 00:00:05] "
+ },
+ {
+  "essai": "enregistrer et rouvrir",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "recherche dans tous les entretiens",
+  "ok": true,
+  "detail": "« taking » : 1 passage(s)"
+ },
+ {
+  "essai": "ouvrir un résultat de recherche",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "export Document Word",
+  "ok": true,
+  "detail": "37272 octets"
+ },
+ {
+  "essai": "export Texte",
+  "ok": true,
+  "detail": "950 octets"
+ },
+ {
+  "essai": "export Sous-titres SRT",
+  "ok": true,
+  "detail": "1264 octets"
+ },
+ {
+  "essai": "export Sous-titres WebVTT",
+  "ok": true,
+  "detail": "1220 octets"
+ },
+ {
+  "essai": "séances de la personne",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "export manuscrit",
+  "ok": true,
+  "detail": "narratrice : Intervenant 2"
+ },
+ {
+  "essai": "export par thème",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "export des citations",
+  "ok": true,
+  "detail": "2 citation(s)"
+ },
+ {
+  "essai": "options d'export manuscript",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "options d'export themes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "options d'export quotes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "nettoyage : analyse",
+  "ok": true,
+  "detail": "Rapport parole / bruit : 20 dB → préréglage Équilibré. Bruits reconnus : souffle, bourdonnement (8 s), musique de fond (0 s)."
+ },
+ {
+  "essai": "nettoyage : avertissement Intensif",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "nettoyage : préécoute avant / après de même durée",
+  "ok": true,
+  "detail": "20.0 s avant / 20.0 s après, 1.7 s, moteur deepfilternet3"
+ },
+ {
+  "essai": "nettoyage : application à tout l'enregistrement",
+  "ok": true,
+  "detail": "4.0 s, moteur deepfilternet3"
+ },
+ {
+  "essai": "original intact",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "nettoyage gardé dans le projet",
+  "ok": true,
+  "detail": "ci\\out\\ui\\copie.scrib"
+ },
+ {
+  "essai": "lecteur : audio nettoyé",
+  "ok": true,
+  "detail": "D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-3cfda3f1e4b80ac8-7614346297.wav"
+ },
+ {
+  "essai": "lecteur : retour à l'original",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "nettoyage refait pendant l'écoute de l'ancien",
+  "ok": true,
+  "detail": "ancien supprimé : True"
+ },
+ {
+  "essai": "export audio nettoyé",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "passage atténué à la main",
+  "ok": true,
+  "detail": "niveau dans le passage 0.00311, avant 0.13840, durée 57.7 s"
+ },
+ {
+  "essai": "passage gardé dans le projet",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "passage affiché sur la forme d'onde",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "passage rétabli",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "revenir à l'original",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "file d'attente de nuit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "essai": "lexique des raccourcis (avec filtre)",
+  "ok": true,
+  "detail": "37 raccourcis, 3 pour « atténuer »"
+ },
+ {
+  "essai": "transcription depuis l'interface",
+  "ok": true,
+  "detail": "10 répliques"
+ },
+ {
+  "essai": "retirer une séance du logiciel (le fichier reste)",
+  "ok": true,
+  "detail": ""
+ }
+]

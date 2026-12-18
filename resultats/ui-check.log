@@ -1,0 +1,102 @@
+OK     polices chargées  titres : Newsreader, chiffres : IBM Plex Mono
+OK     fiche de la personne  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/ci/out/dialogue.wav':
+  Duration: 00:00:57.69, bitrate: 256 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 16000 Hz, 1 channels, s16, 256 kb/s
+OK     ouverture du projet  10 cartes
+OK     séance rangée chez la personne  Jeanne Martin   ·   00:00:57   ·   enregistré
+OK     cacher puis réafficher un intervenant  bouton=True caché=True réaffiché=True
+OK     montage : couper un intervenant + musique en boucle + export WAV  35.8 s (entretien 57.7 s, attendu 35.8 s)
+OK     montage : export MP3  861457 octets
+OK     création de musique : fenêtre (installation proposée)  soft nostalgic solo piano, slow tempo, g
+OK     montage : l'original est intact  
+[av1_mf @ 000002262F05E480] could not find any MFT for the given media type
+[av1_mf @ 000002262F05E480] could not create MFT
+[h264_mf @ 000002262F05FA80] MFT name: 'H264 Encoder MFT'
+[hevc_mf @ 000002262F05CE40] could not find any MFT for the given media type
+[hevc_mf @ 000002262F05CE40] could not create MFT
+OK     lecture depuis une réplique  position 8.17 s, réplique à 6.70 s (pas de carte son sur la machine de test)
+OK     réplique en cours surlignée  
+OK     forme d'onde  
+OK     thème et citation sur un passage  
+OK     filtre par thème  2 passages affichés, 2 attendus
+OK     tout afficher  
+OK     renommer un intervenant  
+OK     couper une réplique  10 -> 11
+OK     fusionner deux répliques  
+OK     corriger le texte  
+OK     rechercher et remplacer  
+OK     changer l'intervenant d'une réplique  
+OK     déplacer du texte vers la réplique voisine (Alt+↓ / Alt+↑)  [vérifié]
+OK     mot à vérifier : F3 le trouve et le sélectionne  1 mot, sélection « thank »
+OK     mot à vérifier : F4 le valide  
+OK     mot corrigé : vérifié, mots toujours alignés  
+OK     [inaudible] inséré à l'heure de lecture et retrouvé (Maj+F3)  « [inaudible 00:00:05] »
+OK     ralenti × 0,75 et retour  compensation de la hauteur de voix : True
+OK     orthographe française : faute repérée et suggestion  fautes ['famile'], suggestions ['famille', 'facile', 'famine']
+OK     raccourci personnalisé et pédale « maintenir pour écouter »  
+OK     annuler / rétablir une coupe (Ctrl+Z / Ctrl+Y)  
+OK     annuler une frappe  vérifié] [inaudible 00:00:05] 
+OK     enregistrer et rouvrir  
+OK     recherche dans tous les entretiens  « taking » : 1 passage(s)
+OK     ouvrir un résultat de recherche  
+OK     export Document Word  37272 octets
+OK     export Texte  950 octets
+OK     export Sous-titres SRT  1264 octets
+OK     export Sous-titres WebVTT  1220 octets
+OK     séances de la personne  
+OK     export manuscrit  narratrice : Intervenant 2
+OK     export par thème  
+OK     export des citations  2 citation(s)
+OK     options d'export manuscript  
+OK     options d'export themes  
+OK     options d'export quotes  
+OK     nettoyage : analyse  Rapport parole / bruit : 20 dB → préréglage Équilibré. Bruits reconnus : souffle, bourdonnement (8 s), musique de fond (0 s).
+OK     nettoyage : avertissement Intensif  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/apercu-apres.wav':
+  Duration: 00:00:20.00, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+OK     nettoyage : préécoute avant / après de même durée  20.0 s avant / 20.0 s après, 1.7 s, moteur deepfilternet3
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/apercu-avant.wav':
+  Duration: 00:00:20.00, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/apercu-apres.wav':
+  Duration: 00:00:20.00, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-3cfda3f1e4b80ac8-7614346297.wav':
+  Duration: 00:00:57.69, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+OK     nettoyage : application à tout l'enregistrement  4.0 s, moteur deepfilternet3
+OK     original intact  
+OK     nettoyage gardé dans le projet  ci\out\ui\copie.scrib
+OK     lecteur : audio nettoyé  D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-3cfda3f1e4b80ac8-7614346297.wav
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/ci/out/dialogue.wav':
+  Duration: 00:00:57.69, bitrate: 256 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 16000 Hz, 1 channels, s16, 256 kb/s
+OK     lecteur : retour à l'original  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-3cfda3f1e4b80ac8-7614346297.wav':
+  Duration: 00:00:57.69, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-9cdcec0715be1a56-7614352392.wav':
+  Duration: 00:00:57.69, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+OK     nettoyage refait pendant l'écoute de l'ancien  ancien supprimé : True
+OK     export audio nettoyé  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/attenue-09fe6d4dc413914a-7614359457.wav':
+  Duration: 00:00:57.69, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+OK     passage atténué à la main  niveau dans le passage 0.00311, avant 0.13840, durée 57.7 s
+OK     passage gardé dans le projet  
+OK     passage affiché sur la forme d'onde  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/.donnees/IntemporelAudioScrib/nettoyage/nettoye-9cdcec0715be1a56-7614352392.wav':
+  Duration: 00:00:57.69, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, 1 channels, s16, 768 kb/s
+OK     passage rétabli  
+Input #0, wav, from 'D:/a/intemporel-audioscrib/intemporel-audioscrib/ci/out/dialogue.wav':
+  Duration: 00:00:57.69, bitrate: 256 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 16000 Hz, 1 channels, s16, 256 kb/s
+OK     revenir à l'original  
+OK     file d'attente de nuit  
+OK     lexique des raccourcis (avec filtre)  37 raccourcis, 3 pour « atténuer »
+OK     transcription depuis l'interface  10 répliques
+OK     retirer une séance du logiciel (le fichier reste)  

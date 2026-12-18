@@ -1,0 +1,41 @@
+Modules : [{"id": "deepfilternet3", "nom": "DeepFilterNet3", "role": "Réduction du bruit de fond (haute qualité, 48 kHz)", "licence": "MIT ou Apache 2.0 (code et modèle)", "taille_mo": 26.9, "installe": true, "active": true, "compatible": true}, {"id": "dpdfnet", "nom": "DPDFNet", "role": "Réduction du bruit de fond (dérivé de DeepFilterNet, 48 kHz)", "licence": "Apache 2.0 (code et modèle)", "taille_mo": 10.6, "installe": true, "active": true, "compatible": true}, {"id": "ced", "nom": "CED-Mini", "role": "Détection des bruits : toux, éternuements, clavier, musique… (527 sons, comme YAMNet)", "licence": "Apache 2.0", "taille_mo": 47.7, "installe": true, "active": true, "compatible": true}, {"id": "silero", "nom": "Silero VAD", "role": "Repérage de la parole (protège les voix pendant le nettoyage)", "licence": "MIT", "taille_mo": 0.6, "installe": true, "active": true, "compatible": true}]
+Bruits ESC-50 chargés : coughing=6, sneezing=6, breathing=6, keyboard_typing=6, mouse_click=6, door_wood_knock=6, clock_tick=6
+Scène fond : 58.2 s, 10 phrases, 0 bruits ponctuels, fond=ventilateur
+Scène ponctuels : 69.2 s, 10 phrases, 12 bruits ponctuels, fond=None
+Scène mixte : 67.2 s, 10 phrases, 12 bruits ponctuels, fond=ventilateur
+Scène fond — analyse en 1.1 s ; détection : {"_ensemble": {"reconnus": 0, "total": 0}, "_fausses_alertes_parole": 0.0}
+  deepfilternet3-equilibre     si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=11.05  fond_reduit_db=21.5  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.065
+  dpdfnet-equilibre            si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=10.51  fond_reduit_db=22.3  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.238
+  classique-equilibre          si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=9.13  fond_reduit_db=8.4  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.011
+  deepfilternet3-leger         si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=10.62  fond_reduit_db=12.9  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.067
+  deepfilternet3-intensif      si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=11.23  fond_reduit_db=31.3  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.078
+  deepfilternet3-intensif-sans-protection si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=11.15  fond_reduit_db=31.1  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.067
+  deepfilternet3-equilibre-sans-normalisation si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=11.42  fond_reduit_db=21.8  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.065
+  ponctuels-seulement          si_sdr_phrases_avant=5.54  si_sdr_phrases_apres=5.55  fond_reduit_db=0.0  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.003
+Scène ponctuels — analyse en 1.3 s ; détection : {"toux": {"reconnus": 2, "total": 2, "proba_moyenne": 0.33}, "eternuement": {"reconnus": 0, "total": 2, "proba_moyenne": 0.01}, "respiration": {"reconnus": 2, "total": 2, "proba_moyenne": 0.32}, "clavier": {"reconnus": 1, "total": 2, "proba_moyenne": 0.31}, "parasites": {"reconnus": 1, "total": 2, "proba_moyenne": 0.36}, "_ensemble": {"reconnus": 6, "total": 10}, "_fausses_alertes_parole": 0.0}
+  deepfilternet3-equilibre     si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=19.35  fond_reduit_db=16.1  bruits_ponctuels_reduits_db=17.9  si_sdr_parole_sous_bruit_apres=10.51  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.07
+  dpdfnet-equilibre            si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=14.41  fond_reduit_db=27.1  bruits_ponctuels_reduits_db=23.9  si_sdr_parole_sous_bruit_apres=11.18  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.232
+  classique-equilibre          si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=20.34  fond_reduit_db=13.4  bruits_ponctuels_reduits_db=14.2  si_sdr_parole_sous_bruit_apres=7.29  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.011
+  deepfilternet3-leger         si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=20.39  fond_reduit_db=12.3  bruits_ponctuels_reduits_db=10.4  si_sdr_parole_sous_bruit_apres=10.31  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.072
+  deepfilternet3-intensif      si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=18.05  fond_reduit_db=17.2  bruits_ponctuels_reduits_db=18.4  si_sdr_parole_sous_bruit_apres=10.66  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.072
+  deepfilternet3-intensif-sans-protection si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=16.8  fond_reduit_db=17.2  bruits_ponctuels_reduits_db=18.8  si_sdr_parole_sous_bruit_apres=10.85  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.069
+  deepfilternet3-equilibre-sans-normalisation si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=26.67  fond_reduit_db=14.6  bruits_ponctuels_reduits_db=13.7  si_sdr_parole_sous_bruit_apres=11.07  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.068
+  ponctuels-seulement          si_sdr_phrases_avant=31.25  si_sdr_phrases_apres=29.77  fond_reduit_db=1.5  bruits_ponctuels_reduits_db=9.7  si_sdr_parole_sous_bruit_apres=6.8  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.004
+C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\matplotlib\axes\_axes.py:8647: RuntimeWarning: divide by zero encountered in log10
+  Z = 10. * np.log10(spec)
+Scène mixte — analyse en 1.2 s ; détection : {"toux": {"reconnus": 1, "total": 2, "proba_moyenne": 0.33}, "eternuement": {"reconnus": 0, "total": 2, "proba_moyenne": 0.01}, "respiration": {"reconnus": 1, "total": 2, "proba_moyenne": 0.3}, "clavier": {"reconnus": 1, "total": 2, "proba_moyenne": 0.34}, "parasites": {"reconnus": 0, "total": 2, "proba_moyenne": 0.1}, "_ensemble": {"reconnus": 3, "total": 10}, "_fausses_alertes_parole": 0.0}
+  deepfilternet3-equilibre     si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=14.03  fond_reduit_db=24.7  bruits_ponctuels_reduits_db=20.5  si_sdr_parole_sous_bruit_apres=11.36  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.073
+  dpdfnet-equilibre            si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=12.71  fond_reduit_db=25.6  bruits_ponctuels_reduits_db=20.2  si_sdr_parole_sous_bruit_apres=11.49  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.234
+  classique-equilibre          si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=13.71  fond_reduit_db=12.6  bruits_ponctuels_reduits_db=8.8  si_sdr_parole_sous_bruit_apres=6.97  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.011
+  deepfilternet3-leger         si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=13.95  fond_reduit_db=16.1  bruits_ponctuels_reduits_db=17.2  si_sdr_parole_sous_bruit_apres=10.96  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.07
+  deepfilternet3-intensif      si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=13.6  fond_reduit_db=34.4  bruits_ponctuels_reduits_db=25.1  si_sdr_parole_sous_bruit_apres=11.66  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.069
+  deepfilternet3-intensif-sans-protection si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=12.88  fond_reduit_db=34.3  bruits_ponctuels_reduits_db=32.4  si_sdr_parole_sous_bruit_apres=12.06  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.069
+  deepfilternet3-equilibre-sans-normalisation si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=15.01  fond_reduit_db=24.8  bruits_ponctuels_reduits_db=17.0  si_sdr_parole_sous_bruit_apres=11.33  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.069
+  ponctuels-seulement          si_sdr_phrases_avant=11.18  si_sdr_phrases_apres=11.26  fond_reduit_db=2.2  bruits_ponctuels_reduits_db=5.0  si_sdr_parole_sous_bruit_apres=6.15  retard_ms=0.0  longueur_ecart_ms=0.0  rtf=0.003
+Transcription (original bruité) : {"audio": "original bruité", "taux_erreur_mots": 0.016, "intervenants_trouves": 2, "mots_bien_attribues": 1.0, "secondes": 21.0}
+Transcription (nettoyé deepfilternet3) : {"audio": "nettoyé deepfilternet3", "taux_erreur_mots": 0.016, "intervenants_trouves": 2, "mots_bien_attribues": 1.0, "secondes": 20.6}
+Transcription (nettoyé dpdfnet) : {"audio": "nettoyé dpdfnet", "taux_erreur_mots": 0.016, "intervenants_trouves": 2, "mots_bien_attribues": 1.0, "secondes": 20.4}
+Transcription (nettoyé classique) : {"audio": "nettoyé classique", "taux_erreur_mots": 0.016, "intervenants_trouves": 2, "mots_bien_attribues": 1.0, "secondes": 20.4}
+Enregistrement long : {'duree_min': 45, 'analyse_s': 43.0, 'nettoyage_s': 195.5, 'moteur': 'deepfilternet3', 'longueur_ecart_ms': 0.0, 'memoire_max_mo_avant': 967.4, 'memoire_max_mo_apres': 967.4}
+Annulation : {'annule': True, 'arret_apres_demande_s': 0.06, 'fichiers_restants': []}
+Banc d'essai terminé.

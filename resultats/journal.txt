@@ -1,0 +1,298 @@
+2026-12-14 20:05:27  Module deepfilternet3 installé (26.9 Mo, SHA-256 vérifié)
+2026-12-14 20:05:27  Module dpdfnet installé (10.6 Mo, SHA-256 vérifié)
+2026-12-14 20:05:31  Module ced installé (47.7 Mo, SHA-256 vérifié)
+2026-12-14 20:05:32  Module silero installé (0.6 Mo, SHA-256 vérifié)
+2026-12-14 20:05:37  Début : ci/out/dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:05:49  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:05:50  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:05:54  Modèle small chargé sur cpu (int8)
+2026-12-14 20:06:02  Terminé : 10 répliques, 2 intervenant(s), 0:25
+2026-12-14 20:06:03  Début : ci/out/dialogue.wav Settings(language='en', quality='precis', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:06:13  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:06:15  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:06:27  Modèle large-v3-turbo chargé sur cpu (int8)
+2026-12-14 20:06:46  Terminé : 10 répliques, 2 intervenant(s), 0:43
+2026-12-14 20:06:47  Début : D:\a\intemporel-audioscrib\intemporel-audioscrib\ci\out\dialogue.wav Settings(language='en', quality='precis', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:06:58  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:06:59  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:06:59  Nouvelle séparation : 2 intervenant(s), 10 répliques
+2026-12-14 20:08:09  Nettoyage deepfilternet3 : 0:58 traités en 4.2 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:08:23  Nettoyage dpdfnet : 0:58 traités en 13.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:08:25  Nettoyage classique : 0:58 traités en 0.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:08:29  Nettoyage deepfilternet3 : 0:58 traités en 3.9 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:08:33  Nettoyage deepfilternet3 : 0:58 traités en 3.9 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:08:38  Nettoyage deepfilternet3 : 0:58 traités en 3.9 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-14 20:08:42  Nettoyage deepfilternet3 : 0:58 traités en 3.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:08:43  Nettoyage classique : 0:58 traités en 0.2 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:08:56  Nettoyage deepfilternet3 : 1:09 traités en 5.5 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:09:17  Nettoyage dpdfnet : 1:09 traités en 20.3 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:09:18  Nettoyage classique : 1:09 traités en 0.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:09:25  Nettoyage deepfilternet3 : 1:09 traités en 5.7 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:09:31  Nettoyage deepfilternet3 : 1:09 traités en 5.2 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:09:37  Nettoyage deepfilternet3 : 1:09 traités en 5.4 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-14 20:09:42  Nettoyage deepfilternet3 : 1:09 traités en 5.0 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:09:43  Nettoyage classique : 1:09 traités en 0.2 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:09:52  Nettoyage deepfilternet3 : 1:07 traités en 5.2 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:10:09  Nettoyage dpdfnet : 1:07 traités en 16.4 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:10:11  Nettoyage classique : 1:07 traités en 0.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:10:16  Nettoyage deepfilternet3 : 1:07 traités en 4.9 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:10:22  Nettoyage deepfilternet3 : 1:07 traités en 4.9 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:10:27  Nettoyage deepfilternet3 : 1:07 traités en 5.0 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-14 20:10:33  Nettoyage deepfilternet3 : 1:07 traités en 4.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:10:33  Nettoyage classique : 1:07 traités en 0.3 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-14 20:10:36  Début : ci\out\nettoyage\scene-mixte.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:10:47  Séparation de base : 2 voix sur 14 passages
+2026-12-14 20:10:48  Après reconnaissance des voix : 2 personne(s) sur 14 passages analysés
+2026-12-14 20:10:49  Modèle small chargé sur cpu (int8)
+2026-12-14 20:10:57  Terminé : 10 répliques, 2 intervenant(s), 0:21
+2026-12-14 20:10:57  Début : ci\out\nettoyage\mixte-deepfilternet3-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:11:08  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:11:09  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:11:10  Modèle small chargé sur cpu (int8)
+2026-12-14 20:11:18  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-14 20:11:18  Début : ci\out\nettoyage\mixte-dpdfnet-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:11:28  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:11:30  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:11:31  Modèle small chargé sur cpu (int8)
+2026-12-14 20:11:38  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-14 20:11:38  Début : ci\out\nettoyage\mixte-classique-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:11:49  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:11:50  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:11:51  Modèle small chargé sur cpu (int8)
+2026-12-14 20:11:59  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-14 20:15:53  Nettoyage deepfilternet3 : 45:00 traités en 188.1 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:16:17  Séparation de base : 1 voix sur 13 passages
+2026-12-14 20:16:29  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:16:31  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:16:43  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:16:45  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:16:57  Séparation de base : 2 voix sur 18 passages
+2026-12-14 20:16:58  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:17:10  Séparation de base : 2 voix sur 18 passages
+2026-12-14 20:17:11  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:17:27  Séparation de base : 4 voix sur 21 passages
+2026-12-14 20:17:28  Après reconnaissance des voix : 3 personne(s) sur 20 passages analysés
+2026-12-14 20:17:44  Séparation de base : 3 voix sur 19 passages
+2026-12-14 20:17:45  Après reconnaissance des voix : 3 personne(s) sur 19 passages analysés
+2026-12-14 20:17:58  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:17:59  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:18:12  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:18:13  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:19:54  Séparation de base : 22 voix sur 103 passages
+2026-12-14 20:20:03  Après reconnaissance des voix : 4 personne(s) sur 81 passages analysés
+2026-12-14 20:21:45  Séparation de base : 4 voix sur 92 passages
+2026-12-14 20:21:54  Après reconnaissance des voix : 4 personne(s) sur 76 passages analysés
+2026-12-14 20:23:52  Séparation de base : 29 voix sur 119 passages
+2026-12-14 20:24:05  Après reconnaissance des voix : 3 personne(s) sur 100 passages analysés
+2026-12-14 20:26:03  Séparation de base : 4 voix sur 102 passages
+2026-12-14 20:26:15  Après reconnaissance des voix : 4 personne(s) sur 87 passages analysés
+2026-12-14 20:26:16  Modèle small chargé sur cpu (int8)
+2026-12-14 20:26:41  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:26:42  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:26:57  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:26:58  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:27:02  Modèle small chargé sur cpu (int8)
+2026-12-14 20:27:22  Séparation de base : 2 voix sur 18 passages
+2026-12-14 20:27:24  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:27:38  Séparation de base : 2 voix sur 18 passages
+2026-12-14 20:27:39  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:27:43  Modèle small chargé sur cpu (int8)
+2026-12-14 20:28:09  Séparation de base : 4 voix sur 21 passages
+2026-12-14 20:28:11  Après reconnaissance des voix : 3 personne(s) sur 20 passages analysés
+2026-12-14 20:28:29  Séparation de base : 3 voix sur 19 passages
+2026-12-14 20:28:31  Après reconnaissance des voix : 3 personne(s) sur 19 passages analysés
+2026-12-14 20:28:35  Modèle small chargé sur cpu (int8)
+2026-12-14 20:28:58  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:28:59  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:29:14  Séparation de base : 2 voix sur 17 passages
+2026-12-14 20:29:15  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-14 20:29:18  Modèle small chargé sur cpu (int8)
+2026-12-14 20:31:53  Séparation de base : 22 voix sur 103 passages
+2026-12-14 20:32:02  Après reconnaissance des voix : 4 personne(s) sur 81 passages analysés
+2026-12-14 20:32:05  Changements d'intervenant recalés sur une fin de phrase : 1 sur 5 vérifiés
+2026-12-14 20:32:14  Phrases réattribuées d'après l'empreinte vocale : 5
+2026-12-14 20:33:55  Séparation de base : 4 voix sur 92 passages
+2026-12-14 20:34:04  Après reconnaissance des voix : 4 personne(s) sur 76 passages analysés
+2026-12-14 20:34:07  Changements d'intervenant recalés sur une fin de phrase : 1 sur 5 vérifiés
+2026-12-14 20:34:16  Phrases réattribuées d'après l'empreinte vocale : 5
+2026-12-14 20:34:17  Modèle small chargé sur cpu (int8)
+2026-12-14 20:37:21  Séparation de base : 29 voix sur 119 passages
+2026-12-14 20:37:34  Après reconnaissance des voix : 3 personne(s) sur 100 passages analysés
+2026-12-14 20:37:38  Changements d'intervenant recalés sur une fin de phrase : 2 sur 7 vérifiés
+2026-12-14 20:37:53  Phrases réattribuées d'après l'empreinte vocale : 11
+2026-12-14 20:37:58  Changements d'intervenant recalés sur une fin de phrase : 1 sur 2 vérifiés
+2026-12-14 20:39:56  Séparation de base : 4 voix sur 102 passages
+2026-12-14 20:40:08  Après reconnaissance des voix : 4 personne(s) sur 87 passages analysés
+2026-12-14 20:40:12  Changements d'intervenant recalés sur une fin de phrase : 1 sur 6 vérifiés
+2026-12-14 20:40:27  Phrases réattribuées d'après l'empreinte vocale : 10
+2026-12-14 20:40:32  Changements d'intervenant recalés sur une fin de phrase : 1 sur 2 vérifiés
+2026-12-14 20:40:37  Nettoyage deepfilternet3 : 1:07 traités en 4.9 s (v1|equilibre|55|1|clavier,musique|1|1)
+2026-12-14 20:40:37  Début : ci/out/nettoyage/scene-mixte.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:40:49  Séparation de base : 2 voix sur 14 passages
+2026-12-14 20:40:50  Après reconnaissance des voix : 2 personne(s) sur 14 passages analysés
+2026-12-14 20:40:51  Modèle small chargé sur cpu (int8)
+2026-12-14 20:40:59  Terminé : 10 répliques, 2 intervenant(s), 0:21
+2026-12-14 20:41:19  Nettoyage deepfilternet3 : 0:20 traités en 1.6 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:41:23  Nettoyage deepfilternet3 : 0:57 traités en 3.9 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:41:30  Nettoyage deepfilternet3 : 0:57 traités en 4.0 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:41:39  Début : D:\a\intemporel-audioscrib\intemporel-audioscrib\ci\out\dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:41:49  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:41:50  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:41:51  Modèle small chargé sur cpu (int8)
+2026-12-14 20:41:58  Terminé : 10 répliques, 2 intervenant(s), 0:19
+2026-12-14 20:43:52  Début : ci/out/dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-14 20:44:03  Séparation de base : 2 voix sur 15 passages
+2026-12-14 20:44:04  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-14 20:44:05  Modèle small chargé sur cpu (int8)
+2026-12-14 20:44:13  Terminé : 10 répliques, 2 intervenant(s), 0:21
+2026-12-14 20:44:57  Nettoyage deepfilternet3 : 0:20 traités en 1.6 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:45:01  Nettoyage deepfilternet3 : 0:57 traités en 3.9 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:45:07  Nettoyage deepfilternet3 : 0:57 traités en 4.0 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-14 20:45:22  Nettoyage deepfilternet3 : 1:07 traités en 5.0 s (v1|equilibre|55|1|clavier,musique|1|1)
+2026-12-18 16:44:43  Début : ci/out/dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:44:54  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:44:55  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:44:56  Modèle small chargé sur cpu (int8)
+2026-12-18 16:45:04  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 16:45:04  Début : ci/out/dialogue.wav Settings(language='en', quality='precis', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:45:15  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:45:16  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:45:19  Modèle large-v3-turbo chargé sur cpu (int8)
+2026-12-18 16:45:38  Terminé : 10 répliques, 2 intervenant(s), 0:33
+2026-12-18 16:45:38  Début : D:\a\intemporel-audioscrib\intemporel-audioscrib\ci\out\dialogue.wav Settings(language='en', quality='precis', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:45:49  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:45:50  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:45:50  Nouvelle séparation : 2 intervenant(s), 10 répliques
+2026-12-18 16:46:07  Nettoyage deepfilternet3 : 0:58 traités en 3.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:46:21  Nettoyage dpdfnet : 0:58 traités en 13.9 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:46:22  Nettoyage classique : 0:58 traités en 0.6 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:46:27  Nettoyage deepfilternet3 : 0:58 traités en 3.9 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:46:32  Nettoyage deepfilternet3 : 0:58 traités en 4.5 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:46:36  Nettoyage deepfilternet3 : 0:58 traités en 3.9 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-18 16:46:41  Nettoyage deepfilternet3 : 0:58 traités en 3.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:46:41  Nettoyage classique : 0:58 traités en 0.2 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:46:53  Nettoyage deepfilternet3 : 1:09 traités en 4.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:10  Nettoyage dpdfnet : 1:09 traités en 16.0 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:11  Nettoyage classique : 1:09 traités en 0.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:17  Nettoyage deepfilternet3 : 1:09 traités en 5.0 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:22  Nettoyage deepfilternet3 : 1:09 traités en 5.0 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:28  Nettoyage deepfilternet3 : 1:09 traités en 4.8 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-18 16:47:33  Nettoyage deepfilternet3 : 1:09 traités en 4.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:47:34  Nettoyage classique : 1:09 traités en 0.2 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:47:42  Nettoyage deepfilternet3 : 1:07 traités en 4.9 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:47:59  Nettoyage dpdfnet : 1:07 traités en 15.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:48:00  Nettoyage classique : 1:07 traités en 0.7 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:48:05  Nettoyage deepfilternet3 : 1:07 traités en 4.7 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:48:11  Nettoyage deepfilternet3 : 1:07 traités en 4.7 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:48:16  Nettoyage deepfilternet3 : 1:07 traités en 4.6 s (v1|intensif|85|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|0|1)
+2026-12-18 16:48:21  Nettoyage deepfilternet3 : 1:07 traités en 4.6 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:48:22  Nettoyage classique : 1:07 traités en 0.2 s (v1|equilibre|55|0|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|0)
+2026-12-18 16:48:24  Début : ci\out\nettoyage\scene-mixte.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:48:35  Séparation de base : 2 voix sur 14 passages
+2026-12-18 16:48:37  Après reconnaissance des voix : 2 personne(s) sur 14 passages analysés
+2026-12-18 16:48:38  Modèle small chargé sur cpu (int8)
+2026-12-18 16:48:45  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 16:48:45  Début : ci\out\nettoyage\mixte-deepfilternet3-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:48:56  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:48:57  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:48:58  Modèle small chargé sur cpu (int8)
+2026-12-18 16:49:06  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 16:49:06  Début : ci\out\nettoyage\mixte-dpdfnet-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:49:17  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:49:18  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:49:19  Modèle small chargé sur cpu (int8)
+2026-12-18 16:49:26  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 16:49:26  Début : ci\out\nettoyage\mixte-classique-equilibre.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 16:49:37  Séparation de base : 2 voix sur 15 passages
+2026-12-18 16:49:38  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 16:49:39  Modèle small chargé sur cpu (int8)
+2026-12-18 16:49:46  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 16:53:45  Nettoyage deepfilternet3 : 45:00 traités en 195.2 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 16:54:02  Séparation de base : 1 voix sur 13 passages
+2026-12-18 16:54:15  Séparation de base : 2 voix sur 17 passages
+2026-12-18 16:54:17  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:54:29  Séparation de base : 2 voix sur 17 passages
+2026-12-18 16:54:31  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:54:43  Séparation de base : 2 voix sur 18 passages
+2026-12-18 16:54:45  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:54:57  Séparation de base : 2 voix sur 18 passages
+2026-12-18 16:54:59  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:55:15  Séparation de base : 4 voix sur 21 passages
+2026-12-18 16:55:17  Après reconnaissance des voix : 3 personne(s) sur 20 passages analysés
+2026-12-18 16:55:34  Séparation de base : 3 voix sur 19 passages
+2026-12-18 16:55:36  Après reconnaissance des voix : 3 personne(s) sur 19 passages analysés
+2026-12-18 16:55:48  Séparation de base : 2 voix sur 17 passages
+2026-12-18 16:55:50  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:56:02  Séparation de base : 2 voix sur 17 passages
+2026-12-18 16:56:04  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 16:57:47  Séparation de base : 22 voix sur 103 passages
+2026-12-18 16:57:57  Après reconnaissance des voix : 4 personne(s) sur 81 passages analysés
+2026-12-18 16:59:39  Séparation de base : 4 voix sur 92 passages
+2026-12-18 16:59:47  Après reconnaissance des voix : 4 personne(s) sur 76 passages analysés
+2026-12-18 17:01:45  Séparation de base : 29 voix sur 119 passages
+2026-12-18 17:01:58  Après reconnaissance des voix : 3 personne(s) sur 100 passages analysés
+2026-12-18 17:03:55  Séparation de base : 4 voix sur 102 passages
+2026-12-18 17:04:07  Après reconnaissance des voix : 4 personne(s) sur 87 passages analysés
+2026-12-18 17:04:08  Modèle small chargé sur cpu (int8)
+2026-12-18 17:04:31  Séparation de base : 2 voix sur 17 passages
+2026-12-18 17:04:32  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:04:47  Séparation de base : 2 voix sur 17 passages
+2026-12-18 17:04:48  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:04:52  Modèle small chargé sur cpu (int8)
+2026-12-18 17:05:12  Séparation de base : 2 voix sur 18 passages
+2026-12-18 17:05:13  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:05:27  Séparation de base : 2 voix sur 18 passages
+2026-12-18 17:05:29  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:05:32  Modèle small chargé sur cpu (int8)
+2026-12-18 17:05:58  Séparation de base : 4 voix sur 21 passages
+2026-12-18 17:06:00  Après reconnaissance des voix : 3 personne(s) sur 20 passages analysés
+2026-12-18 17:06:18  Séparation de base : 3 voix sur 19 passages
+2026-12-18 17:06:20  Après reconnaissance des voix : 3 personne(s) sur 19 passages analysés
+2026-12-18 17:06:24  Modèle small chargé sur cpu (int8)
+2026-12-18 17:06:46  Séparation de base : 2 voix sur 17 passages
+2026-12-18 17:06:48  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:07:02  Séparation de base : 2 voix sur 17 passages
+2026-12-18 17:07:04  Après reconnaissance des voix : 2 personne(s) sur 17 passages analysés
+2026-12-18 17:07:07  Modèle small chargé sur cpu (int8)
+2026-12-18 17:09:39  Séparation de base : 22 voix sur 103 passages
+2026-12-18 17:09:48  Après reconnaissance des voix : 4 personne(s) sur 81 passages analysés
+2026-12-18 17:09:51  Changements d'intervenant recalés sur une fin de phrase : 1 sur 5 vérifiés
+2026-12-18 17:10:00  Phrases réattribuées d'après l'empreinte vocale : 5
+2026-12-18 17:11:40  Séparation de base : 4 voix sur 92 passages
+2026-12-18 17:11:49  Après reconnaissance des voix : 4 personne(s) sur 76 passages analysés
+2026-12-18 17:11:52  Changements d'intervenant recalés sur une fin de phrase : 1 sur 5 vérifiés
+2026-12-18 17:12:01  Phrases réattribuées d'après l'empreinte vocale : 5
+2026-12-18 17:12:02  Modèle small chargé sur cpu (int8)
+2026-12-18 17:15:06  Séparation de base : 29 voix sur 119 passages
+2026-12-18 17:15:18  Après reconnaissance des voix : 3 personne(s) sur 100 passages analysés
+2026-12-18 17:15:23  Changements d'intervenant recalés sur une fin de phrase : 2 sur 7 vérifiés
+2026-12-18 17:15:38  Phrases réattribuées d'après l'empreinte vocale : 11
+2026-12-18 17:15:43  Changements d'intervenant recalés sur une fin de phrase : 1 sur 2 vérifiés
+2026-12-18 17:17:40  Séparation de base : 4 voix sur 102 passages
+2026-12-18 17:17:51  Après reconnaissance des voix : 4 personne(s) sur 87 passages analysés
+2026-12-18 17:17:56  Changements d'intervenant recalés sur une fin de phrase : 1 sur 6 vérifiés
+2026-12-18 17:18:10  Phrases réattribuées d'après l'empreinte vocale : 10
+2026-12-18 17:18:15  Changements d'intervenant recalés sur une fin de phrase : 1 sur 2 vérifiés
+2026-12-18 17:18:21  Nettoyage deepfilternet3 : 1:07 traités en 4.7 s (v1|equilibre|55|1|clavier,musique|1|1)
+2026-12-18 17:18:21  Début : ci/out/nettoyage/scene-mixte.wav Settings(language='en', quality='rapide', num_speakers=2, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 17:18:32  Séparation de base : 2 voix sur 14 passages
+2026-12-18 17:18:33  Après reconnaissance des voix : 2 personne(s) sur 14 passages analysés
+2026-12-18 17:18:34  Modèle small chargé sur cpu (int8)
+2026-12-18 17:18:42  Terminé : 10 répliques, 2 intervenant(s), 0:21
+2026-12-18 17:19:05  Nettoyage deepfilternet3 : 0:20 traités en 1.5 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:19:10  Nettoyage deepfilternet3 : 0:57 traités en 3.9 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:19:16  Nettoyage deepfilternet3 : 0:57 traités en 3.8 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:19:24  Début : D:\a\intemporel-audioscrib\intemporel-audioscrib\ci\out\dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 17:19:35  Séparation de base : 2 voix sur 15 passages
+2026-12-18 17:19:36  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 17:19:37  Modèle small chargé sur cpu (int8)
+2026-12-18 17:19:44  Terminé : 10 répliques, 2 intervenant(s), 0:19
+2026-12-18 17:21:08  Début : ci/out/dialogue.wav Settings(language='en', quality='rapide', num_speakers=0, threshold=0.5, device='auto', embedding='wespeaker-resnet34')
+2026-12-18 17:21:19  Séparation de base : 2 voix sur 15 passages
+2026-12-18 17:21:20  Après reconnaissance des voix : 2 personne(s) sur 15 passages analysés
+2026-12-18 17:21:21  Modèle small chargé sur cpu (int8)
+2026-12-18 17:21:29  Terminé : 10 répliques, 2 intervenant(s), 0:20
+2026-12-18 17:22:16  Nettoyage deepfilternet3 : 0:20 traités en 1.5 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:22:21  Nettoyage deepfilternet3 : 0:57 traités en 3.8 s (v1|equilibre|55|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:22:27  Nettoyage deepfilternet3 : 0:57 traités en 3.8 s (v1|leger|30|1|clavier,eternuement,manipulation,musique,parasites,raclement,respiration,toux|1|1)
+2026-12-18 17:22:41  Nettoyage deepfilternet3 : 1:07 traités en 4.7 s (v1|equilibre|55|1|clavier,musique|1|1)

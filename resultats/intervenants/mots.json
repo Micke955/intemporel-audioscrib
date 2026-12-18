@@ -1,0 +1,98 @@
+[
+ {
+  "cas": "2-voix-differentes",
+  "mode": "auto",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "2-voix-differentes",
+  "mode": "impose",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "2-voix-proches",
+  "mode": "auto",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "2-voix-proches",
+  "mode": "impose",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "3-voix",
+  "mode": "auto",
+  "mots": 187,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "3-voix",
+  "mode": "impose",
+  "mots": 187,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "chevauchements",
+  "mode": "auto",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "chevauchements",
+  "mode": "impose",
+  "mots": 149,
+  "origine": 1.0,
+  "recalage": 1.0,
+  "phrases": 1.0
+ },
+ {
+  "cas": "ami-ES2004a",
+  "mode": "auto",
+  "mots": 794,
+  "origine": 0.9924,
+  "recalage": 0.9924,
+  "phrases": 0.9939
+ },
+ {
+  "cas": "ami-ES2004a",
+  "mode": "impose",
+  "mots": 794,
+  "origine": 0.9924,
+  "recalage": 0.9924,
+  "phrases": 0.9939
+ },
+ {
+  "cas": "ami-IS1009a",
+  "mode": "auto",
+  "mots": 1049,
+  "origine": 0.9252,
+  "recalage": 0.9218,
+  "phrases": 0.8447
+ },
+ {
+  "cas": "ami-IS1009a",
+  "mode": "impose",
+  "mots": 1049,
+  "origine": 0.9286,
+  "recalage": 0.9286,
+  "phrases": 0.8492
+ }
+]

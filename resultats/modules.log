@@ -1,0 +1,42 @@
+[
+ {
+  "id": "deepfilternet3",
+  "nom": "DeepFilterNet3",
+  "role": "Réduction du bruit de fond (haute qualité, 48 kHz)",
+  "licence": "MIT ou Apache 2.0 (code et modèle)",
+  "taille_mo": 26.9,
+  "installe": true,
+  "active": true,
+  "compatible": true
+ },
+ {
+  "id": "dpdfnet",
+  "nom": "DPDFNet",
+  "role": "Réduction du bruit de fond (dérivé de DeepFilterNet, 48 kHz)",
+  "licence": "Apache 2.0 (code et modèle)",
+  "taille_mo": 10.6,
+  "installe": true,
+  "active": true,
+  "compatible": true
+ },
+ {
+  "id": "ced",
+  "nom": "CED-Mini",
+  "role": "Détection des bruits : toux, éternuements, clavier, musique… (527 sons, comme YAMNet)",
+  "licence": "Apache 2.0",
+  "taille_mo": 47.7,
+  "installe": true,
+  "active": true,
+  "compatible": true
+ },
+ {
+  "id": "silero",
+  "nom": "Silero VAD",
+  "role": "Repérage de la parole (protège les voix pendant le nettoyage)",
+  "licence": "MIT",
+  "taille_mo": 0.6,
+  "installe": true,
+  "active": true,
+  "compatible": true
+ }
+]

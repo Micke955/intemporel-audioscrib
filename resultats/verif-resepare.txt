@@ -1,0 +1,2 @@
+{"intervenants_trouves": 2, "mots_bien_attribues": 1.0, "vocabulaire_retrouve": 0.976, "repliques": 10}
+RÉUSSI
